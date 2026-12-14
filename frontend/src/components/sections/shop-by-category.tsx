@@ -114,6 +114,12 @@ export default async function ShopByCategory() {
           description="From everyday computing to enterprise infrastructure — find genuine, warranty-backed products across every category you need."
         />
 
+        <div className="mt-6 text-center">
+          <Link href="/shop" className="inline-flex items-center gap-1.5 text-sm font-semibold text-royal hover:text-navy">
+            View all products <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {featured.map((category, i) => (
             <FadeIn key={category.id} delay={Math.min(i * 0.05, 0.2)}>

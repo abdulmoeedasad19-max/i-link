@@ -391,9 +391,7 @@ export async function getProductsByCollectionSlug(collectionSlug: string, page =
     };
     
     const [total, rows] = await db.$transaction([
-      // @ts-ignore
       db.product.count({ where }),
-      // @ts-ignore
       db.product.findMany({
         where,
         include: PRODUCT_INCLUDE,
@@ -419,9 +417,7 @@ export async function getLaptopsByMaxPrice(maxPrice: number, page = 1, pageSize 
     };
     
     const [total, rows] = await db.$transaction([
-      // @ts-ignore
       db.product.count({ where }),
-      // @ts-ignore
       db.product.findMany({
         where,
         include: PRODUCT_INCLUDE,

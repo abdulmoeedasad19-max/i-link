@@ -3,6 +3,7 @@ import Image from "next/image";
 import Badge from "@/components/ui/badge";
 import { formatPrice } from "@/lib/utils";
 import type { Product } from "@/lib/products";
+import type { ReactNode } from "react";
 
 // compareAtPrice is optional here, not required: wishlist/page.tsx still
 // feeds this component from the legacy static catalog (see
@@ -10,6 +11,12 @@ import type { Product } from "@/lib/products";
 // such field. DB-backed callers (shop, search) pass a real value; the
 // legacy caller simply renders without the discount strikethrough.
 type ProductCardProps = Product & { compareAtPrice?: number | null };
+
+function CardLinkWrapper({ link, href, className, children }: { link: boolean; href: string; className: string; children: ReactNode }) {
+  return link
+    ? <Link href={href} className={className}>{children}</Link>
+    : <div className={className}>{children}</div>;
+}
 
 export default function ProductCard({ 
   product, 
@@ -26,17 +33,13 @@ export default function ProductCard({
   const whatsappMessage = `Hi i.Link, I am interested in renting the ${product.name}. Please share rental pricing and availability.`;
   const whatsappUrl = `https://wa.me/923318852808?text=${encodeURIComponent(whatsappMessage)}`;
 
-  const CardWrapper = isRentalPreview ? "div" : Link;
-  const wrapperProps = isRentalPreview 
-    ? { className: "group block overflow-hidden rounded-2xl border border-light-gray bg-white premium-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-royal/30 hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_20px_40px_-16px_rgba(29,78,216,0.28)] flex flex-col h-full" }
-    : { href: `/product/${product.slug}`, className: "group block overflow-hidden rounded-2xl border border-light-gray bg-white premium-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-royal/30 hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_20px_40px_-16px_rgba(29,78,216,0.28)] flex flex-col h-full" };
-
-  const InnerWrapper = isRentalPreview ? Link : "div";
-  const innerProps = isRentalPreview ? { href: `/product/${product.slug}`, className: "flex flex-col flex-grow h-full" } : { className: "flex flex-col flex-grow h-full" };
+  const href = `/product/${product.slug}`;
+  const wrapperClass = "group block overflow-hidden rounded-2xl border border-light-gray bg-white premium-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-royal/30 hover:shadow-[0_1px_2px_rgba(15,23,42,0.06),0_20px_40px_-16px_rgba(29,78,216,0.28)] flex flex-col h-full";
+  const innerClass = "flex flex-col flex-grow h-full";
 
   return (
-    <CardWrapper {...wrapperProps}>
-      <InnerWrapper {...innerProps}>
+    <CardLinkWrapper link={!isRentalPreview} href={href} className={wrapperClass}>
+      <CardLinkWrapper link={isRentalPreview} href={href} className={innerClass}>
         <div className="relative aspect-square overflow-hidden bg-soft-gray">
           <Image
             src={product.image}
@@ -93,7 +96,7 @@ export default function ProductCard({
             )}
           </div>
         </div>
-      </InnerWrapper>
-    </CardWrapper>
+      </CardLinkWrapper>
+    </CardLinkWrapper>
   );
 }

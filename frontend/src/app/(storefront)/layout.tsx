@@ -5,6 +5,7 @@ import Footer from "@/components/layout/footer";
 import Providers from "@/contexts/providers";
 import { inter } from "@/lib/fonts";
 import { safeJsonLd } from "@/lib/utils";
+import { isStaging } from "@/lib/site-environment";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import "../globals.css";
 
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
       "Pakistan's trusted technology retailer for genuine laptops, desktops, gaming PCs, networking, CCTV and enterprise IT solutions.",
     images: ["/og-image.jpg"],
   },
-  robots: {
+  robots: isStaging ? { index: false, follow: false } : {
     index: true,
     follow: true,
     googleBot: {

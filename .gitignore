@@ -49,3 +49,6 @@ frontend/public/uploads/
 
 *.zip
 db-export.json
+
+# Isolated local staging copy and its generated output
+/.staging-workspace/

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import DOMPurify from "isomorphic-dompurify";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import Container from "@/components/ui/container";
 import Badge from "@/components/ui/badge";
@@ -11,7 +10,8 @@ import ProductImageGallery from "@/components/sections/product-image-gallery";
 import ProductDetailTabs from "@/components/sections/product-detail-tabs";
 import RelatedProducts from "@/components/sections/related-products";
 import { formatPrice, safeJsonLd } from "@/lib/utils";
-import { getAllProducts, getProductBySlug, getProductRedirect } from "@/lib/products-repository";
+import { getAllProducts } from "@/lib/products-repository";
+import { requirePublicProduct } from "@/lib/product-route";
 import { getProductRatingSummary } from "@/lib/reviews";
 import { siteConfig } from "@/lib/site-config";
 
@@ -45,15 +45,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
-
-  if (!product) {
-    const redirectSlug = await getProductRedirect(slug);
-    if (redirectSlug) {
-      permanentRedirect(`/product/${redirectSlug}`);
-    }
-    return { title: "Product Not Found" };
-  }
+  const product = await requirePublicProduct(slug);
 
   const canonicalPath = `/product/${product.slug}`;
   // Admin-entered overrides take priority; every existing product (with
@@ -91,15 +83,7 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await getProductBySlug(slug);
-
-  if (!product) {
-    const redirectSlug = await getProductRedirect(slug);
-    if (redirectSlug) {
-      permanentRedirect(`/product/${redirectSlug}`);
-    }
-    notFound();
-  }
+  const product = await requirePublicProduct(slug);
 
   const inStock = product.stock > 0;
   const ratingSummary = await getProductRatingSummary(product.slug);

@@ -1,21 +1,17 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
+import { isStaging } from "@/lib/site-environment";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      // Cart and wishlist are per-visitor, client-rendered pages with no
-      // generic indexable content — disallowed outright since they can't
-      // carry their own noindex metadata (they're Client Components).
-      // /search and /business/quotation are intentionally left crawlable
-      // and rely on their own per-page `noindex` metadata instead, since
-      // combining Disallow with noindex would stop crawlers from ever
-      // seeing that directive.
-      disallow: ["/cart", "/wishlist"],
+      // Cart, search and quotation remain crawlable so crawlers can see
+      // their noindex metadata. Wishlist retains its existing restriction.
+      disallow: ["/wishlist"],
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    ...(isStaging ? {} : { sitemap: `${siteConfig.url}/sitemap.xml` }),
   };
 }
 

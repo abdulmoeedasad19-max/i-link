@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
-import { GraduationCap, Briefcase, Building2, PackageSearch, Code, Gamepad2, Laptop } from "lucide-react";
+import { GraduationCap, Briefcase, Building2, PackageSearch, Code, Gamepad2 } from "lucide-react";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import ProductCard from "@/components/sections/product-card";
@@ -11,13 +13,20 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Laptops in Pakistan | Buy Laptops Online - i.Link Systems",
   description: "Shop the best laptops in Pakistan at i.Link Systems. Find HP, Dell, and Lenovo laptops for students, business, office, and professionals at great prices.",
-  alternates: {
-    canonical: "/laptops",
-  },
 };
+
+const loadListing = cache((page: number) => getProductsByCategory("laptops", page, PAGE_SIZE));
+
+export async function generateMetadata({ searchParams }: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const page = listingPage((await searchParams).page);
+  const { total } = await loadListing(page);
+  return { ...baseMetadata, ...listingMetadata("/laptops", page, total, PAGE_SIZE) };
+}
 
 export default async function LaptopsPage({
   searchParams,
@@ -25,14 +34,12 @@ export default async function LaptopsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  let page = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  if (isNaN(page) || page < 1) page = 1;
+  const page = listingPage(resolvedSearchParams.page);
 
-  const { products, total } = await getProductsByCategory("laptops", page, PAGE_SIZE);
+  const { products, total } = await loadListing(page);
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
-  const canonicalPath = page > 1 ? `/laptops?page=${page}` : `/laptops`;
+  const canonicalPath = listingCanonicalPath("/laptops", page);
   const canonicalUrl = `${siteConfig.url}${canonicalPath}`;
 
   const collectionJsonLd = {
@@ -230,7 +237,7 @@ export default async function LaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Laptop Price in Pakistan</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                When searching for a laptop price in Pakistan, it's important to understand that costs vary significantly based on specifications and condition. Whether you are buying a brand new machine or a certified pre-owned unit, the final price depends on:
+                When searching for a laptop price in Pakistan, it&apos;s important to understand that costs vary significantly based on specifications and condition. Whether you are buying a brand new machine or a certified pre-owned unit, the final price depends on:
               </p>
               <ul className="mt-4 space-y-2">
                 <li><strong>Processor & Generation:</strong> Newer Intel Core i5 and i7 generations (or AMD Ryzen equivalents) command higher prices due to their enhanced speed and efficiency.</li>

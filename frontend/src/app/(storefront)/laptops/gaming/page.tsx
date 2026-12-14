@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -11,13 +13,20 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Gaming Laptops in Pakistan | Dedicated GPU & High Performance | i.Link Systems",
   description: "Shop premium gaming laptops in Pakistan. Curated for gamers and creators, featuring dedicated NVIDIA/AMD graphics, high refresh rates, and top-tier processors.",
-  alternates: {
-    canonical: "/laptops/gaming",
-  },
 };
+
+const loadListing = cache((page: number) => getProductsByCollectionSlug("gaming", page, PAGE_SIZE));
+
+export async function generateMetadata({ searchParams }: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const page = listingPage((await searchParams).page);
+  const { total } = await loadListing(page);
+  return { ...baseMetadata, ...listingMetadata("/laptops/gaming", page, total, PAGE_SIZE) };
+}
 
 export default async function GamingLaptopsPage({
   searchParams,
@@ -25,14 +34,12 @@ export default async function GamingLaptopsPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  let page = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  if (isNaN(page) || page < 1) page = 1;
+  const page = listingPage(resolvedSearchParams.page);
 
-  const { products, total } = await getProductsByCollectionSlug("gaming", page, PAGE_SIZE);
+  const { products, total } = await loadListing(page);
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
-  const canonicalPath = page > 1 ? `/laptops/gaming?page=${page}` : `/laptops/gaming`;
+  const canonicalPath = listingCanonicalPath("/laptops/gaming", page);
   const canonicalUrl = `${siteConfig.url}${canonicalPath}`;
 
   const collectionJsonLd = {
@@ -176,7 +183,7 @@ export default async function GamingLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Alternative Uses</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                The immense processing power of a gaming laptop isn't just for entertainment. These machines overlap heavily with the requirements for high-end <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>, especially for developers working on Machine Learning (CUDA) or heavy video editing. If your workflow requires intense graphical computation, a gaming-class machine is often the most cost-effective solution.
+                The immense processing power of a gaming laptop isn&apos;t just for entertainment. These machines overlap heavily with the requirements for high-end <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>, especially for developers working on Machine Learning (CUDA) or heavy video editing. If your workflow requires intense graphical computation, a gaming-class machine is often the most cost-effective solution.
               </p>
             </div>
           </section>

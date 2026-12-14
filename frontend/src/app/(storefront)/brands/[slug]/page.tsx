@@ -207,7 +207,7 @@ export default async function BrandPage({
               <h2 className="text-2xl font-bold text-navy mb-4">HP Laptops in Pakistan</h2>
               <div className="prose prose-slate max-w-none text-slate">
                 <p>
-                  Hewlett-Packard (HP) remains one of the most reliable and widely adopted laptop brands in Pakistan. Known for balancing performance with sleek design, HP laptops cater to a broad spectrum of users. Our inventory primarily focuses on HP's premium business and productivity lines, which offer robust build quality and essential security features.
+                  Hewlett-Packard (HP) remains one of the most reliable and widely adopted laptop brands in Pakistan. Known for balancing performance with sleek design, HP laptops cater to a broad spectrum of users. Our inventory primarily focuses on HP&apos;s premium business and productivity lines, which offer robust build quality and essential security features.
                 </p>
               </div>
             </section>
@@ -237,7 +237,7 @@ export default async function BrandPage({
               <h2 className="text-2xl font-bold text-navy mb-4">Dell Laptops in Pakistan</h2>
               <div className="prose prose-slate max-w-none text-slate">
                 <p>
-                  Dell is globally recognized for manufacturing reliable, performance-driven machines. In Pakistan, Dell laptops are a top choice for both corporate offices and independent professionals. At i.Link Systems, a significant portion of our active inventory consists of high-quality Dell business machines, reflecting the brand's enduring popularity and durability.
+                  Dell is globally recognized for manufacturing reliable, performance-driven machines. In Pakistan, Dell laptops are a top choice for both corporate offices and independent professionals. At i.Link Systems, a significant portion of our active inventory consists of high-quality Dell business machines, reflecting the brand&apos;s enduring popularity and durability.
                 </p>
               </div>
             </section>

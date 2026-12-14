@@ -7,8 +7,8 @@ async function main() {
 
   const laptops = allProducts.filter(p => p.name.toLowerCase().includes('laptop') || p.name.toLowerCase().includes('thinkpad') || p.name.toLowerCase().includes('elitebook') || p.name.toLowerCase().includes('latitude') || p.name.toLowerCase().includes('macbook'));
 
-  const under75k = laptops.filter(l => l.price <= 75000);
-  const under150k = laptops.filter(l => l.price > 100000 && l.price <= 150000);
+  const under75k = laptops.filter(l => l.price.lte(75000));
+  const under150k = laptops.filter(l => l.price.gt(100000) && l.price.lte(150000));
 
   console.log("--- Laptops Under 75k ---");
   under75k.forEach(l => console.log(`${l.price} | ${l.name}`));

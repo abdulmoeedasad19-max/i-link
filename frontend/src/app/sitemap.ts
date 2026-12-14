@@ -4,6 +4,7 @@ import { getAllProducts } from "@/lib/products-repository";
 import { getAllCategories } from "@/lib/categories-repository";
 import { getAllBrands } from "@/lib/brands-repository";
 import { getPublishedPostSlugs } from "@/lib/blog-repository";
+import { isStaging } from "@/lib/site-environment";
 
 // sitemap.js is cached by default (no Request-time API is used below), so
 // without this a newly created/activated product would only appear in
@@ -14,6 +15,7 @@ import { getPublishedPostSlugs } from "@/lib/blog-repository";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (isStaging) return [];
   const base = siteConfig.url;
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -42,7 +44,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/returns`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/shipping`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${base}/support`, changeFrequency: "monthly", priority: 0.4 },
-    { url: `${base}/track-order`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/brands`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/stores`, changeFrequency: "monthly", priority: 0.4 },
     { url: `${base}/careers`, changeFrequency: "monthly", priority: 0.3 },
@@ -87,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   // Intentionally excluded: /cart, /wishlist, /login, /signup, /search,
-  // /business/quotation — private, user-specific, or noindexed pages that
+  // /business/quotation and /track-order — private, user-specific, or noindexed pages that
   // don't belong in a sitemap.
   return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...productRoutes, ...blogRoutes];
 }

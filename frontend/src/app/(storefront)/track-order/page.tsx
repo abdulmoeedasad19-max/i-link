@@ -8,6 +8,7 @@ const canonicalPath = "/track-order";
 export const metadata: Metadata = {
   title: "Track Your Order",
   description: "Check the status of your order from your i.Link Systems & Solutions account.",
+  robots: { index: false, follow: true },
   alternates: { canonical: canonicalPath },
   openGraph: {
     type: "website",

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -11,13 +13,20 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   title: "Laptops Under PKR 100,000 in Pakistan | i.Link Systems",
   description: "Find high-quality laptops under 100,000 in Pakistan. Browse our dynamically updated inventory of excellent mid-tier active laptops.",
-  alternates: {
-    canonical: "/laptops/under-100000",
-  },
 };
+
+const loadListing = cache((page: number) => getLaptopsByMaxPrice(100000, page, PAGE_SIZE));
+
+export async function generateMetadata({ searchParams }: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}): Promise<Metadata> {
+  const page = listingPage((await searchParams).page);
+  const { total } = await loadListing(page);
+  return { ...baseMetadata, ...listingMetadata("/laptops/under-100000", page, total, PAGE_SIZE) };
+}
 
 export default async function LaptopsUnder100kPage({
   searchParams,
@@ -25,14 +34,12 @@ export default async function LaptopsUnder100kPage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  let page = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  if (isNaN(page) || page < 1) page = 1;
+  const page = listingPage(resolvedSearchParams.page);
 
-  const { products, total } = await getLaptopsByMaxPrice(100000, page, PAGE_SIZE);
+  const { products, total } = await loadListing(page);
   const totalPages = Math.ceil(total / PAGE_SIZE);
 
-  const canonicalPath = page > 1 ? `/laptops/under-100000?page=${page}` : `/laptops/under-100000`;
+  const canonicalPath = listingCanonicalPath("/laptops/under-100000", page);
   const canonicalUrl = `${siteConfig.url}${canonicalPath}`;
 
   const collectionJsonLd = {
@@ -129,7 +136,7 @@ export default async function LaptopsUnder100kPage({
               No laptops found
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate">
-              We currently don't have any active laptops under PKR 100,000.
+              We currently don&apos;t have any active laptops under PKR 100,000.
             </p>
           </div>
         )}
