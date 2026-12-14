@@ -69,17 +69,10 @@ export const metadata: Metadata = {
     images: ["/og-image.jpg"],
   },
   robots: isStaging ? { index: false, follow: false } : {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: siteUrl,
   },
 };
 

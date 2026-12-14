@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('../frontend/node_modules/typescript');
+const Module = require('node:module');
 
 const frontend = path.resolve(__dirname, '../frontend');
 const source = file => fs.readFileSync(path.join(frontend, file), 'utf8');
@@ -18,6 +19,8 @@ function fixture(staging) {
     '@/lib/site-config': { siteConfig: { url: base } },
     '@/lib/site-environment': { isStaging: staging },
     './src/lib/site-environment': { isStaging: staging },
+    '@/lib/product-route': { requirePublicProduct: async slug => ({ slug, name: 'Example', description: 'Example product', image: '/example.jpg' }) },
+    '@/lib/category-route': { requirePublicCategory: async () => ({ name: 'Example category', description: 'Example category description' }) },
     '@/lib/products-repository': {
       getProductsByCategory: listing, getProductsByCollectionSlug: listing,
       getLaptopsByMaxPrice: listing,
@@ -71,6 +74,38 @@ test('empty and invalid page inputs do not invent pagination canonicals', () => 
   assert.equal(seo.listingPage('2147483647'), 1);
 });
 
+test('Next metadata resolution keeps 404 defaults clear and public and private metadata intact', async () => {
+  // The framework resolver imports the server-only marker; this isolated
+  // offline test exercises its real metadata merge without starting Next.
+  const originalLoad = Module._load;
+  let accumulateMetadata;
+  try {
+    Module._load = function(name, ...args) {
+      return name === 'server-only' ? {} : originalLoad.call(this, name, ...args);
+    };
+    ({ accumulateMetadata } = require('../frontend/node_modules/next/dist/lib/metadata/resolve-metadata'));
+  } finally {
+    Module._load = originalLoad;
+  }
+  const f = fixture(false);
+  const root = f.load('src/app/(storefront)/layout.tsx').metadata;
+  const resolve = (child, pathname) => accumulateMetadata(pathname, [[root, null], [child, null]], Promise.resolve(pathname), { trailingSlash: false });
+  const missing = await resolve(null, '/product/missing');
+  assert.equal(missing.alternates?.canonical ?? null, null);
+  assert(!/\bindex\b/.test(missing.robots?.basic ?? ''));
+  assert(!/(?:^|,\s*)index(?:,|$)/.test(missing.robots?.googleBot ?? ''));
+  const homepage = await resolve(f.load('src/app/(storefront)/page.tsx').metadata, '/');
+  assert.equal(homepage.alternates.canonical.url, 'https://ilink.com.pk');
+  const productMetadata = await f.load('src/app/(storefront)/product/[slug]/page.tsx').generateMetadata({ params: Promise.resolve({ slug: 'example' }) });
+  const product = await resolve(productMetadata, '/product/example');
+  assert.equal(product.alternates.canonical.url, 'https://ilink.com.pk/product/example');
+  const categoryMetadata = await f.load('src/app/(storefront)/shop/[category]/page.tsx').generateMetadata({ params: Promise.resolve({ category: 'example' }), searchParams: Promise.resolve({}) });
+  const category = await resolve(categoryMetadata, '/shop/example');
+  assert.equal(category.alternates.canonical.url, 'https://ilink.com.pk/shop/example');
+  const privatePage = await resolve(f.load('src/app/(storefront)/cart/layout.tsx').metadata, '/cart');
+  assert.equal(privatePage.robots.basic, 'noindex, follow');
+});
+
 test('production and staging indexing, sitemap and robots behavior', async () => {
   for (const staging of [false, true]) {
     const f = fixture(staging);
@@ -82,7 +117,14 @@ test('production and staging indexing, sitemap and robots behavior', async () =>
       assert.equal(headers[0].headers[0].key, 'X-Robots-Tag');
       assert.equal(headers[0].headers[0].value, 'noindex, nofollow');
     }
-    assert.equal(f.load('src/app/(storefront)/layout.tsx').metadata.robots.index, !staging);
+    const rootMetadata = f.load('src/app/(storefront)/layout.tsx').metadata;
+    assert.equal(rootMetadata.robots.index, staging ? false : undefined);
+    assert.equal(rootMetadata.robots.googleBot?.index, undefined);
+    assert.equal(rootMetadata.alternates, undefined);
+    if (!staging) {
+      assert.equal(rootMetadata.robots.googleBot['max-image-preview'], 'large');
+      assert.equal(rootMetadata.robots.googleBot['max-snippet'], -1);
+    }
     const robots = f.load('src/app/robots.ts').default();
     assert.equal(robots.rules.allow, '/');
     assert(!robots.rules.disallow.includes('/cart'));
