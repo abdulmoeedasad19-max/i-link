@@ -32,6 +32,7 @@ function fixture({ rows = {}, error = null } = {}) {
   const layout = load('src/app/(storefront)/shop/[category]/layout.tsx', { '@/lib/category-route': route }).default;
   const jsx = (type, props) => ({ type, props });
   const page = load('src/app/(storefront)/shop/[category]/page.tsx', {
+    react: { cache: fn => fn }, '@/lib/listing-seo': load('src/lib/listing-seo.ts'),
     '@/lib/category-route': route, '@/lib/categories-repository': categories,
     '@/lib/site-config': siteConfig, '@/lib/products-repository': { getProductsByCategory: async () => ({ products: [], total: 0 }) },
     '@/lib/utils': { safeJsonLd: JSON.stringify }, 'react/jsx-runtime': { jsx, jsxs: jsx },
@@ -55,7 +56,11 @@ test('database and menu categories remain valid with an empty product list', asy
   for (const category of ['empty-category', 'desktop-pcs', 'computers']) {
     const props = { params: Promise.resolve({ category }), searchParams: Promise.resolve({ page: '2' }) };
     assert.equal(await f.layout({ ...props, children: 'content' }), 'content');
-    assert.equal((await f.page.generateMetadata(props)).alternates.canonical, `/shop/${category}?page=2`);
+    const first = await f.page.generateMetadata({ ...props, searchParams: Promise.resolve({}) });
+    assert.equal(first.alternates.canonical, `/shop/${category}`);
+    const metadata = await f.page.generateMetadata(props);
+    assert.equal(metadata.alternates, null);
+    assert.equal(metadata.robots.index, false);
     assert(await f.page.default(props));
   }
 });

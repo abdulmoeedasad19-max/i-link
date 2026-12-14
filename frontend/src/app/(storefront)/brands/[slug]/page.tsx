@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { listingPage, listingMetadata } from "@/lib/listing-seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +15,7 @@ import { siteConfig } from "@/lib/site-config";
 import { safeJsonLd } from "@/lib/utils";
 
 const BRAND_PAGE_SIZE = 24;
+const loadListing = cache((slug: string, page: number) => getProductsByBrand(slug, page, BRAND_PAGE_SIZE));
 
 export async function generateMetadata({
   params,
@@ -29,16 +32,12 @@ export async function generateMetadata({
   }
 
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  const parsedPage = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  const page = !isNaN(parsedPage) && parsedPage > 1 ? parsedPage : 1;
-
-  const canonicalPath = page > 1 ? `/brands/${slug}?page=${page}` : `/brands/${slug}`;
+  const page = listingPage(resolvedSearchParams.page);
 
   return {
     title: brand.seoTitle || `${brand.name} Laptops & Computers in Pakistan | i.Link Systems`,
     description: brand.seoDescription || `Shop ${brand.name} products in Pakistan at i.Link Systems. Explore available ${brand.name} laptops, computers and technology products.`,
-    alternates: { canonical: canonicalPath },
+    ...listingMetadata(`/brands/${slug}`, page, (await loadListing(slug, page)).total, BRAND_PAGE_SIZE),
   };
 }
 
@@ -52,9 +51,7 @@ export default async function BrandPage({
   const { slug } = await params;
   const resolvedSearchParams = await searchParams;
   
-  const pageParam = resolvedSearchParams.page;
-  const parsedPage = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  const page = !isNaN(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const page = listingPage(resolvedSearchParams.page);
 
   const brand = await getBrandBySlug(slug);
 
@@ -62,7 +59,7 @@ export default async function BrandPage({
     notFound();
   }
 
-  const { products, total } = await getProductsByBrand(brand.slug, page, BRAND_PAGE_SIZE);
+  const { products, total } = await loadListing(brand.slug, page);
   const totalPages = Math.ceil(total / BRAND_PAGE_SIZE);
 
   const canonicalPath = page > 1 ? `/brands/${slug}?page=${page}` : `/brands/${slug}`;

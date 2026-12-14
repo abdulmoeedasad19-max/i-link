@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
+import { listingPage, listingMetadata } from "@/lib/listing-seo";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
@@ -11,6 +13,7 @@ import { shopMegaMenu, footerLinks, siteConfig } from "@/lib/site-config";
 import { safeJsonLd } from "@/lib/utils";
 
 const CATEGORY_PAGE_SIZE = 24;
+const loadListing = cache((slug: string, page: number) => getProductsByCategory(slug, page, CATEGORY_PAGE_SIZE));
 
 async function allKnownCategorySlugs(): Promise<string[]> {
   const slugs = new Set<string>();
@@ -46,16 +49,12 @@ export async function generateMetadata({
   const category = await requirePublicCategory(slug);
 
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  const parsedPage = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  const page = !isNaN(parsedPage) && parsedPage > 1 ? parsedPage : 1;
-
-  const canonicalPath = page > 1 ? `/shop/${slug}?page=${page}` : `/shop/${slug}`;
+  const page = listingPage(resolvedSearchParams.page);
 
   return {
     title: category.seoTitle || category.name,
     description: category.seoDescription || category.description,
-    alternates: { canonical: canonicalPath },
+    ...listingMetadata(`/shop/${slug}`, page, (await loadListing(slug, page)).total, CATEGORY_PAGE_SIZE),
   };
 }
 
@@ -71,11 +70,9 @@ export default async function CategoryPage({
   const category = await requirePublicCategory(slug);
 
   const resolvedSearchParams = await searchParams;
-  const pageParam = resolvedSearchParams.page;
-  let page = typeof pageParam === "string" ? parseInt(pageParam, 10) : 1;
-  if (isNaN(page) || page < 1) page = 1;
+  const page = listingPage(resolvedSearchParams.page);
 
-  const { products, total } = await getProductsByCategory(slug, page, CATEGORY_PAGE_SIZE);
+  const { products, total } = await loadListing(slug, page);
   
   // Safe bounds handling: If page is beyond available products, cap it at totalPages
   // Wait, if we cap it and query again, that's a second query. Or we just show empty results, 

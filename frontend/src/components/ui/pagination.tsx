@@ -7,6 +7,16 @@ type PaginationProps = {
   baseHref: string;
 };
 
+export function paginationHref(baseHref: string, page: number) {
+  const [pathAndQuery, hash] = baseHref.split("#", 2);
+  const [path, query] = pathAndQuery.split("?", 2);
+  const params = new URLSearchParams(query);
+  params.delete("page");
+  if (page > 1) params.set("page", String(page));
+  const search = params.toString();
+  return `${path}${search ? `?${search}` : ""}${hash === undefined ? "" : `#${hash}`}`;
+}
+
 export default function Pagination({ currentPage, totalPages, baseHref }: PaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -37,7 +47,7 @@ export default function Pagination({ currentPage, totalPages, baseHref }: Pagina
     <nav className="mt-12 flex items-center justify-center gap-2" aria-label="Pagination">
       {prevPage ? (
         <Link
-          href={`${baseHref}?page=${prevPage}`}
+          href={paginationHref(baseHref, prevPage)}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-light-gray bg-white text-slate transition-colors hover:bg-soft-gray hover:text-navy"
           aria-label="Previous page"
         >
@@ -62,7 +72,7 @@ export default function Pagination({ currentPage, totalPages, baseHref }: Pagina
         return (
           <Link
             key={p}
-            href={`${baseHref}?page=${p}`}
+            href={paginationHref(baseHref, p)}
             aria-current={isCurrent ? "page" : undefined}
             className={`flex h-10 min-w-[2.5rem] items-center justify-center rounded-lg border px-3 text-sm font-medium transition-colors ${
               isCurrent
@@ -77,7 +87,7 @@ export default function Pagination({ currentPage, totalPages, baseHref }: Pagina
 
       {nextPage ? (
         <Link
-          href={`${baseHref}?page=${nextPage}`}
+            href={paginationHref(baseHref, nextPage)}
           className="flex h-10 w-10 items-center justify-center rounded-lg border border-light-gray bg-white text-slate transition-colors hover:bg-soft-gray hover:text-navy"
           aria-label="Next page"
         >

@@ -23,11 +23,12 @@ function fixture(staging) {
     '@/lib/category-route': { requirePublicCategory: async () => ({ name: 'Example category', description: 'Example category description' }) },
     '@/lib/products-repository': {
       getProductsByCategory: listing, getProductsByCollectionSlug: listing,
+      getProductsByBrand: listing,
       getLaptopsByMaxPrice: listing,
       getAllProducts: async () => { reads++; return [{ slug: 'in-stock' }, { slug: 'out-of-stock' }]; },
     },
     '@/lib/categories-repository': { getAllCategories: async () => [{ slug: 'laptops', href: '/laptops' }, { slug: 'screens', href: '/shop/screens' }] },
-    '@/lib/brands-repository': { getAllBrands: async () => [{ slug: 'example' }] },
+    '@/lib/brands-repository': { getAllBrands: async () => [{ slug: 'example' }], getBrandBySlug: async slug => ({ slug, name: 'Example' }) },
     '@/lib/blog-repository': { getPublishedPostSlugs: async () => [{ slug: 'article', updatedAt: new Date('2020-01-02T00:00:00Z') }] },
     react: { cache: fn => fn },
   };
@@ -39,7 +40,7 @@ function fixture(staging) {
       if (name in mocks) return mocks[name];
       return {};
     };
-    vm.runInNewContext(code, { exports, require: requireMock, URL, process: { env: {} } }, { filename: file });
+    vm.runInNewContext(code, { exports, require: requireMock, URL, URLSearchParams, process: { env: {} } }, { filename: file });
     return exports;
   }
   return { load, reads: () => reads };
@@ -72,6 +73,28 @@ test('empty and invalid page inputs do not invent pagination canonicals', () => 
   assert.equal(seo.listingMetadata('/laptops', 2, 0, 24).robots.index, false);
   assert.equal(seo.listingPage('9'.repeat(400)), 1);
   assert.equal(seo.listingPage('2147483647'), 1);
+});
+
+test('brand and category metadata follow the shared pagination policy', async () => {
+  for (const [file, params, route] of [
+    ['src/app/(storefront)/brands/[slug]/page.tsx', { slug: 'example' }, '/brands/example'],
+    ['src/app/(storefront)/shop/[category]/page.tsx', { category: 'example' }, '/shop/example'],
+  ]) {
+    const page = fixture(false).load(file);
+    const get = value => page.generateMetadata({ params: Promise.resolve(params), searchParams: Promise.resolve({ page: value, utm_source: 'test' }) });
+    assert.equal((await get('1')).alternates.canonical, route);
+    assert.equal((await get('2')).alternates.canonical, `${route}?page=2`);
+    const missing = await get('4');
+    assert.equal(missing.alternates, null);
+    assert.equal(missing.robots.index, false);
+  }
+});
+
+test('pagination links keep filters and use the clean first page', () => {
+  const { paginationHref } = fixture(false).load('src/components/ui/pagination.tsx');
+  assert.equal(paginationHref('/shop/example?color=blue&page=3#results', 1), '/shop/example?color=blue#results');
+  assert.equal(paginationHref('/shop/example?color=blue', 2), '/shop/example?color=blue&page=2');
+  assert.equal(paginationHref('/laptops', 1), '/laptops');
 });
 
 test('Next metadata resolution keeps 404 defaults clear and public and private metadata intact', async () => {
