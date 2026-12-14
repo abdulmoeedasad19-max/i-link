@@ -15,14 +15,12 @@ import {
   FacebookIcon,
   InstagramIcon,
   YoutubeIcon,
-  LinkedInIcon,
 } from "@/components/icons/social-icons";
 
 const socials = [
-  { name: "Facebook", href: "https://facebook.com", icon: FacebookIcon },
-  { name: "Instagram", href: "https://instagram.com", icon: InstagramIcon },
-  { name: "YouTube", href: "https://youtube.com", icon: YoutubeIcon },
-  { name: "LinkedIn", href: "https://linkedin.com", icon: LinkedInIcon },
+  { name: "Facebook", href: "https://www.facebook.com/ilink.com.pk", icon: FacebookIcon },
+  { name: "Instagram", href: "https://www.instagram.com/ch._asadullah/", icon: InstagramIcon },
+  { name: "YouTube", href: "https://www.youtube.com/@kaaku_reviews", icon: YoutubeIcon },
 ];
 
 const paymentMethods = ["Easypaisa", "COD"];

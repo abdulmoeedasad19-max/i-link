@@ -99,9 +99,8 @@ const organizationJsonLd = {
     addressCountry: "PK",
   },
   sameAs: [
-    "https://www.facebook.com/share/1C75E5YCZU/",
-    "https://www.instagram.com/ch._asadullah?utm_source=qr&stkn=MTJqczhodTd0MmV3Zg==",
-    "https://youtube.com/@kaaku_reviews?si=ph9qrsoIH5XDB-FA",
+    "https://www.facebook.com/ilink.com.pk",
+    "https://www.instagram.com/ch._asadullah/",
   ],
 };
 
