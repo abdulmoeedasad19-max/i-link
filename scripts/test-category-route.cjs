@@ -33,6 +33,7 @@ function fixture({ rows = {}, error = null } = {}) {
   const jsx = (type, props) => ({ type, props });
   const page = load('src/app/(storefront)/shop/[category]/page.tsx', {
     react: { cache: fn => fn }, '@/lib/listing-seo': load('src/lib/listing-seo.ts'),
+    '@/lib/metadata-copy': load('src/lib/metadata-copy.ts'),
     '@/lib/category-route': route, '@/lib/categories-repository': categories,
     '@/lib/site-config': siteConfig, '@/lib/products-repository': { getProductsByCategory: async () => ({ products: [], total: 0 }) },
     '@/lib/utils': { safeJsonLd: JSON.stringify }, 'react/jsx-runtime': { jsx, jsxs: jsx },

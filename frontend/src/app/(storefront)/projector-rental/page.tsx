@@ -12,7 +12,7 @@ import { safeJsonLd } from "@/lib/utils";
 const canonicalPath = "/projector-rental";
 
 export const metadata: Metadata = {
-  title: "Projector Rental in Pakistan | Projectors on Rent | i.Link",
+  title: "Projector Rental in Pakistan | Projectors on Rent",
   description: "Rent projectors in Pakistan for meetings, seminars, conferences, corporate training, workshops, presentations and events. Contact i.Link for a customized projector rental quotation.",
   alternates: { canonical: canonicalPath },
   openGraph: {

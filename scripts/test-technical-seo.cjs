@@ -37,6 +37,7 @@ function fixture(staging) {
     const code = ts.transpileModule(source(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX } }).outputText;
     const requireMock = name => {
       if (name === '@/lib/listing-seo') return load('src/lib/listing-seo.ts');
+      if (name === '@/lib/metadata-copy') return load('src/lib/metadata-copy.ts');
       if (name in mocks) return mocks[name];
       return {};
     };
@@ -122,6 +123,12 @@ test('Next metadata resolution keeps 404 defaults clear and public and private m
   const productMetadata = await f.load('src/app/(storefront)/product/[slug]/page.tsx').generateMetadata({ params: Promise.resolve({ slug: 'example' }) });
   const product = await resolve(productMetadata, '/product/example');
   assert.equal(product.alternates.canonical.url, 'https://ilink.com.pk/product/example');
+  const resolveNested = (child, pathname) => accumulateMetadata(pathname, [[root, null], [null, null], [child, null]], Promise.resolve(pathname), { trailingSlash: false });
+  assert.equal((await resolveNested(productMetadata, '/product/example')).title.absolute, 'Example | i.Link Systems & Solutions');
+  const rental = await resolveNested(f.load('src/app/(storefront)/laptop-rental/page.tsx').metadata, '/laptop-rental');
+  assert.equal(rental.title.absolute, 'Laptop Rental in Pakistan | Laptops on Rent | i.Link Systems & Solutions');
+  const branded = await resolveNested({ title: f.load('src/lib/metadata-copy.ts').titleForTemplate('i.Link Vanguard RTX 4070 Gaming PC') }, '/product/example');
+  assert.equal(branded.title.absolute, 'i.Link Vanguard RTX 4070 Gaming PC | i.Link Systems & Solutions');
   const categoryMetadata = await f.load('src/app/(storefront)/shop/[category]/page.tsx').generateMetadata({ params: Promise.resolve({ category: 'example' }), searchParams: Promise.resolve({}) });
   const category = await resolve(categoryMetadata, '/shop/example');
   assert.equal(category.alternates.canonical.url, 'https://ilink.com.pk/shop/example');

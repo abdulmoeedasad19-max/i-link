@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Office & Work Laptops in Pakistan | i.Link Systems",
+  title: "Office & Work Laptops in Pakistan",
   description: "Shop reliable office laptops in Pakistan. Find the best laptops for everyday work, multitasking, and productivity from top brands.",
 };
 

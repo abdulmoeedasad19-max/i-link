@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Laptops Under PKR 150,000 in Pakistan | i.Link Systems",
+  title: "Laptops Under PKR 150,000 in Pakistan",
   description: "Find premium laptops under 150,000 in Pakistan. Browse our dynamically updated inventory of high-performance active laptops.",
 };
 

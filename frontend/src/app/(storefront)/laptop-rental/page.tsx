@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const canonicalPath = "https://ilink.com.pk/laptop-rental";
 
 export const metadata: Metadata = {
-  title: "Laptop Rental in Pakistan | Laptops on Rent | i.Link",
+  title: "Laptop Rental in Pakistan | Laptops on Rent",
   description: "Looking for laptop rental in Pakistan? i.Link offers reliable laptops on rent for events, corporate training & temporary business setups. Request a quote!",
   alternates: { canonical: canonicalPath },
   openGraph: {

@@ -14,7 +14,7 @@ import { getActiveBanners } from "@/lib/banners-repository";
 export const metadata: Metadata = {
   title: "Buy Genuine Laptops, PCs & IT Solutions in Pakistan",
   description:
-    "i.Link Systems & Solutions is Pakistan's trusted technology retailer for genuine laptops, desktop PCs, gaming rigs, networking, CCTV and enterprise IT procurement. Authorized reseller with official warranty and nationwide delivery.",
+    "Explore laptops, desktop PCs, gaming computers, networking, CCTV and business IT solutions from i.Link Systems & Solutions in Pakistan.",
   alternates: {
     canonical: "/",
   },

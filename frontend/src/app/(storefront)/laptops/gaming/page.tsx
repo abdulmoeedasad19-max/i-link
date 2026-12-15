@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Gaming Laptops in Pakistan | Dedicated GPU & High Performance | i.Link Systems",
+  title: "Gaming Laptops in Pakistan | Dedicated GPU & High Performance",
   description: "Shop premium gaming laptops in Pakistan. Curated for gamers and creators, featuring dedicated NVIDIA/AMD graphics, high refresh rates, and top-tier processors.",
 };
 

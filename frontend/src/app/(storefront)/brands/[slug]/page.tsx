@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { listingPage, listingMetadata } from "@/lib/listing-seo";
+import { brandMetadataCopy } from "@/lib/metadata-copy";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,8 +36,7 @@ export async function generateMetadata({
   const page = listingPage(resolvedSearchParams.page);
 
   return {
-    title: brand.seoTitle || `${brand.name} Laptops & Computers in Pakistan | i.Link Systems`,
-    description: brand.seoDescription || `Shop ${brand.name} products in Pakistan at i.Link Systems. Explore available ${brand.name} laptops, computers and technology products.`,
+    ...brandMetadataCopy(brand),
     ...listingMetadata(`/brands/${slug}`, page, (await loadListing(slug, page)).total, BRAND_PAGE_SIZE),
   };
 }

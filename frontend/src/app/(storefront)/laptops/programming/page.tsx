@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Programming & Coding Laptops in Pakistan | i.Link Systems",
+  title: "Programming & Coding Laptops in Pakistan",
   description: "Shop premium programming laptops in Pakistan. Specially curated for developers and coding, featuring high-performance processors and robust multitasking capabilities.",
 };
 

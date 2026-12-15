@@ -35,6 +35,7 @@ function fixture({ product = null, redirect = null, error = null } = {}) {
   }).default;
   const page = load('src/app/(storefront)/product/[slug]/page.tsx', {
     '@/lib/product-route': route, '@/lib/products-repository': repository,
+    '@/lib/metadata-copy': load('src/lib/metadata-copy.ts', {}),
   });
   return { route, layout, page, calls };
 }

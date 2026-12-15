@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cache } from "react";
 import { listingPage, listingMetadata } from "@/lib/listing-seo";
+import { categoryMetadataCopy } from "@/lib/metadata-copy";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
@@ -52,8 +53,7 @@ export async function generateMetadata({
   const page = listingPage(resolvedSearchParams.page);
 
   return {
-    title: category.seoTitle || category.name,
-    description: category.seoDescription || category.description,
+    ...categoryMetadataCopy(category),
     ...listingMetadata(`/shop/${slug}`, page, (await loadListing(slug, page)).total, CATEGORY_PAGE_SIZE),
   };
 }

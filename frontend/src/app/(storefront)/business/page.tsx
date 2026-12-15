@@ -15,7 +15,7 @@ import { iconMap } from "@/lib/icon-map";
 export const metadata: Metadata = {
   title: "Business & Corporate IT Solutions",
   description:
-    "Corporate, government and education IT procurement from i.Link Systems & Solutions — bulk pricing, Net-30 credit, dedicated account managers and nationwide deployment.",
+    "Explore IT procurement and business technology solutions for corporate, government and education requirements with i.Link Systems & Solutions.",
   alternates: { canonical: "/business" },
 };
 

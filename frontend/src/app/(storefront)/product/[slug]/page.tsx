@@ -14,29 +14,11 @@ import { getAllProducts } from "@/lib/products-repository";
 import { requirePublicProduct } from "@/lib/product-route";
 import { getProductRatingSummary } from "@/lib/reviews";
 import { siteConfig } from "@/lib/site-config";
+import { productMetadataCopy } from "@/lib/metadata-copy";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
   return products.map((p) => ({ slug: p.slug }));
-}
-
-const META_DESCRIPTION_MAX_LENGTH = 160;
-
-/**
- * Only used as a fallback when no admin-entered seoDescription exists — the
- * full, untruncated `description` still renders on the page itself
- * (ProductDetailTabs below). Backs off to the nearest word boundary rather
- * than cutting mid-word, and drops a trailing dangling punctuation mark
- * left behind by the cut.
- */
-function buildFallbackMetaDescription(description: string, maxLength = META_DESCRIPTION_MAX_LENGTH): string {
-  const normalized = description.trim().replace(/\s+/g, " ");
-  if (normalized.length <= maxLength) return normalized;
-
-  const truncated = normalized.slice(0, maxLength);
-  const lastSpace = truncated.lastIndexOf(" ");
-  const atWordBoundary = lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated;
-  return atWordBoundary.replace(/[.,;:!?-]+$/, "").trim();
 }
 
 export async function generateMetadata({
@@ -48,12 +30,7 @@ export async function generateMetadata({
   const product = await requirePublicProduct(slug);
 
   const canonicalPath = `/product/${product.slug}`;
-  // Admin-entered overrides take priority; every existing product (with
-  // neither set) falls back to exactly what this already generated
-  // before — byte-for-byte unchanged metadata for the whole catalog
-  // until an admin opts in.
-  const title = product.seoTitle || product.name;
-  const description = product.seoDescription || buildFallbackMetaDescription(product.description);
+  const { title, description } = productMetadataCopy(product);
 
   return {
     title,

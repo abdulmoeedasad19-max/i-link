@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Laptops in Pakistan | Buy Laptops Online - i.Link Systems",
+  title: "Laptops in Pakistan | Buy Laptops Online",
   description: "Shop the best laptops in Pakistan at i.Link Systems. Find HP, Dell, and Lenovo laptops for students, business, office, and professionals at great prices.",
 };
 

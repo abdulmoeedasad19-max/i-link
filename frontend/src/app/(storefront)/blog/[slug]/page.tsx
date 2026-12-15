@@ -15,6 +15,7 @@ import {
 } from "@/lib/blog-repository";
 import type { ContentBlock } from "@/lib/blog";
 import { siteConfig } from "@/lib/site-config";
+import { titleForTemplate } from "@/lib/metadata-copy";
 import { safeJsonLd } from "@/lib/utils";
 
 type ArticlePageProps = {
@@ -45,7 +46,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   const canonicalPath = `/blog/${post.slug}`;
 
   return {
-    title: post.seoTitle || post.title,
+    title: titleForTemplate(post.seoTitle?.trim() || post.title),
     description: post.seoDescription || post.excerpt,
     keywords: post.keywords,
     alternates: {

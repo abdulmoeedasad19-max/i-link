@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Best Student Laptops in Pakistan | i.Link Systems",
+  title: "Best Student Laptops in Pakistan",
   description: "Shop affordable and reliable laptops for students in Pakistan. Perfect for university, school, and online classes. Find deals on HP, Dell, and Lenovo.",
 };
 

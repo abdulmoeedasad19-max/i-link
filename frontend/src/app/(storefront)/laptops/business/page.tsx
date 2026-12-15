@@ -14,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata: Metadata = {
-  title: "Business Laptops in Pakistan | Professional & Enterprise | i.Link Systems",
+  title: "Business Laptops in Pakistan | Professional & Enterprise",
   description: "Shop premium business laptops in Pakistan. Find secure and durable laptops like Lenovo ThinkPad, HP EliteBook, and Dell Latitude for professionals.",
 };
 
