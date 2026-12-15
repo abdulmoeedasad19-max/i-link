@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
@@ -24,17 +25,18 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
   const category = resolveCategory((await searchParams).category);
 
   if (category) {
+    const copy = { title: `${category} Articles`, description: `Articles and guides about ${category.toLowerCase()} from i.Link Systems & Solutions.` };
     return {
-      title: `${category} Articles`,
-      description: `Articles and guides about ${category.toLowerCase()} from i.Link Systems & Solutions.`,
+      ...copy,
+      ...socialMetadata({ ...copy, url: `/blog?category=${encodeURIComponent(category)}` }),
       robots: { index: false, follow: true },
     };
   }
 
+  const copy = { title: "Blog", description: "Buying guides and practical advice on laptops, gaming PCs, networking, CCTV, storage and enterprise IT from i.Link Systems & Solutions." };
   return {
-    title: "Blog",
-    description:
-      "Buying guides and practical advice on laptops, gaming PCs, networking, CCTV, storage and enterprise IT from i.Link Systems & Solutions.",
+    ...copy,
+    ...socialMetadata({ ...copy, url: "/blog" }),
     alternates: {
       canonical: "/blog",
     },

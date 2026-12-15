@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-const baseMetadata: Metadata = {
+const baseMetadata = {
   title: "Laptops Under PKR 75,000 in Pakistan",
   description: "Find affordable laptops under 75,000 in Pakistan. Browse our dynamically updated inventory of budget-friendly active laptops.",
 };
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: {
 }): Promise<Metadata> {
   const page = listingPage((await searchParams).page);
   const { total } = await loadListing(page);
-  return { ...baseMetadata, ...listingMetadata("/laptops/under-75000", page, total, PAGE_SIZE) };
+  return { ...baseMetadata, ...socialMetadata({ ...baseMetadata, url: listingCanonicalPath("/laptops/under-75000", page) }), ...listingMetadata("/laptops/under-75000", page, total, PAGE_SIZE) };
 }
 
 export default async function LaptopsUnder75kPage({

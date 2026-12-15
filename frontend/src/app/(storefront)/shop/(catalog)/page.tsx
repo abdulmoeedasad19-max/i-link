@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import ProductCard from "@/components/sections/product-card";
 import { getAllProducts } from "@/lib/products-repository";
 
-export const metadata: Metadata = {
+const pageCopy = {
   title: "Shop All Products",
   description:
     "Browse genuine laptops, gaming PCs, networking gear, CCTV, storage, RAM and peripherals — all backed by official warranty, from i.Link Systems & Solutions.",
+};
+
+export const metadata: Metadata = {
+  ...pageCopy,
+  ...socialMetadata({ ...pageCopy, url: "/shop" }),
   alternates: { canonical: "/shop" },
 };
 

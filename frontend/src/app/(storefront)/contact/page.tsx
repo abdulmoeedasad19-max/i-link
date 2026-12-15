@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
@@ -7,10 +8,15 @@ import FadeIn from "@/components/ui/fade-in";
 import ContactForm from "@/components/sections/contact-form";
 import { siteConfig, contactAddresses, getMapsUrl } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+const pageCopy = {
   title: "Contact Us",
   description:
     "Get in touch with i.Link Systems & Solutions — call, email or visit us in Blue Area, Islamabad. Genuine laptops, PCs, networking and CCTV, with official warranty.",
+};
+
+export const metadata: Metadata = {
+  ...pageCopy,
+  ...socialMetadata({ ...pageCopy, url: "/contact" }),
   alternates: { canonical: "/contact" },
 };
 

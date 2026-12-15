@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-const baseMetadata: Metadata = {
+const baseMetadata = {
   title: "Office & Work Laptops in Pakistan",
   description: "Shop reliable office laptops in Pakistan. Find the best laptops for everyday work, multitasking, and productivity from top brands.",
 };
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: {
 }): Promise<Metadata> {
   const page = listingPage((await searchParams).page);
   const { total } = await loadListing(page);
-  return { ...baseMetadata, ...listingMetadata("/laptops/office", page, total, PAGE_SIZE) };
+  return { ...baseMetadata, ...socialMetadata({ ...baseMetadata, url: listingCanonicalPath("/laptops/office", page) }), ...listingMetadata("/laptops/office", page, total, PAGE_SIZE) };
 }
 
 export default async function OfficeLaptopsPage({

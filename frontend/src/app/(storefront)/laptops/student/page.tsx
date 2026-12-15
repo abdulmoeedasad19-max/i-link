@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import Link from "next/link";
@@ -13,7 +14,7 @@ import { safeJsonLd } from "@/lib/utils";
 
 const PAGE_SIZE = 24;
 
-const baseMetadata: Metadata = {
+const baseMetadata = {
   title: "Best Student Laptops in Pakistan",
   description: "Shop affordable and reliable laptops for students in Pakistan. Perfect for university, school, and online classes. Find deals on HP, Dell, and Lenovo.",
 };
@@ -25,7 +26,7 @@ export async function generateMetadata({ searchParams }: {
 }): Promise<Metadata> {
   const page = listingPage((await searchParams).page);
   const { total } = await loadListing(page);
-  return { ...baseMetadata, ...listingMetadata("/laptops/student", page, total, PAGE_SIZE) };
+  return { ...baseMetadata, ...socialMetadata({ ...baseMetadata, url: listingCanonicalPath("/laptops/student", page) }), ...listingMetadata("/laptops/student", page, total, PAGE_SIZE) };
 }
 
 export default async function StudentLaptopsPage({

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -12,10 +13,15 @@ import { siteConfig, contactAddresses } from "@/lib/site-config";
 import { getAllCategories } from "@/lib/categories-repository";
 import { iconMap } from "@/lib/icon-map";
 
-export const metadata: Metadata = {
+const pageCopy = {
   title: "Business & Corporate IT Solutions",
   description:
     "Explore IT procurement and business technology solutions for corporate, government and education requirements with i.Link Systems & Solutions.",
+};
+
+export const metadata: Metadata = {
+  ...pageCopy,
+  ...socialMetadata({ ...pageCopy, url: "/business" }),
   alternates: { canonical: "/business" },
 };
 

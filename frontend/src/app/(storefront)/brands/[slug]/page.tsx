@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
-import { listingPage, listingMetadata } from "@/lib/listing-seo";
+import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import { brandMetadataCopy } from "@/lib/metadata-copy";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -35,8 +36,10 @@ export async function generateMetadata({
   const resolvedSearchParams = await searchParams;
   const page = listingPage(resolvedSearchParams.page);
 
+  const copy = brandMetadataCopy(brand);
   return {
-    ...brandMetadataCopy(brand),
+    ...copy,
+    ...socialMetadata({ ...copy, url: listingCanonicalPath(`/brands/${slug}`, page) }),
     ...listingMetadata(`/brands/${slug}`, page, (await loadListing(slug, page)).total, BRAND_PAGE_SIZE),
   };
 }

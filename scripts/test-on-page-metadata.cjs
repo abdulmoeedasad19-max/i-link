@@ -43,3 +43,14 @@ test('static rental and laptop titles avoid an embedded terminal suffix', () => 
     assert.doesNotMatch(s.match(/\n  title: "([^"]+)"/)[1], /i\.Link Systems$/);
   }
 });
+test('social fallback asset exists and broken image path is absent from app source', () => {
+  assert(fs.existsSync('frontend/public/brand/ilink-logo.jpeg'));
+  function inspect(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) inspect(path);
+      else if (/\.(tsx?|jsx?)$/.test(entry.name)) assert.doesNotMatch(fs.readFileSync(path, 'utf8'), /\/og-image\.jpg/, path);
+    }
+  }
+  inspect('frontend/src');
+});

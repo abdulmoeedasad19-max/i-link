@@ -29,7 +29,12 @@ function fixture(staging) {
     },
     '@/lib/categories-repository': { getAllCategories: async () => [{ slug: 'laptops', href: '/laptops' }, { slug: 'screens', href: '/shop/screens' }] },
     '@/lib/brands-repository': { getAllBrands: async () => [{ slug: 'example' }], getBrandBySlug: async slug => ({ slug, name: 'Example' }) },
-    '@/lib/blog-repository': { getPublishedPostSlugs: async () => [{ slug: 'article', updatedAt: new Date('2020-01-02T00:00:00Z') }] },
+    '@/lib/blog-repository': {
+      getPublishedPostSlugs: async () => [{ slug: 'article', updatedAt: new Date('2020-01-02T00:00:00Z') }],
+      getPublishedPostBySlug: async slug => ({ slug, title: 'Article', seoTitle: 'Custom Article', seoDescription: 'Custom article description', excerpt: 'Excerpt', keywords: [], author: 'Author', image: '/article.jpg', imageAlt: 'Article' }),
+    },
+    '@/components/sections/why-ilink': { features: [] },
+    '@/components/sections/b2b-solutions': { sectors: [], services: [] },
     react: { cache: fn => fn },
   };
   function load(file) {
@@ -38,6 +43,7 @@ function fixture(staging) {
     const requireMock = name => {
       if (name === '@/lib/listing-seo') return load('src/lib/listing-seo.ts');
       if (name === '@/lib/metadata-copy') return load('src/lib/metadata-copy.ts');
+      if (name === '@/lib/social-metadata') return load('src/lib/social-metadata.ts');
       if (name in mocks) return mocks[name];
       return {};
     };
@@ -120,6 +126,11 @@ test('Next metadata resolution keeps 404 defaults clear and public and private m
   assert(!/(?:^|,\s*)index(?:,|$)/.test(missing.robots?.googleBot ?? ''));
   const homepage = await resolve(f.load('src/app/(storefront)/page.tsx').metadata, '/');
   assert.equal(homepage.alternates.canonical.url, 'https://ilink.com.pk');
+  assert.equal(homepage.openGraph.images[0].url, 'https://ilink.com.pk/brand/ilink-logo.jpeg');
+  assert.equal(homepage.twitter.images[0].url, 'https://ilink.com.pk/brand/ilink-logo.jpeg');
+  assert.equal(homepage.twitter.card, 'summary_large_image');
+  assert.equal(homepage.openGraph.images[0].width, undefined);
+  assert.equal(homepage.openGraph.images[0].height, undefined);
   const productMetadata = await f.load('src/app/(storefront)/product/[slug]/page.tsx').generateMetadata({ params: Promise.resolve({ slug: 'example' }) });
   const product = await resolve(productMetadata, '/product/example');
   assert.equal(product.alternates.canonical.url, 'https://ilink.com.pk/product/example');
@@ -129,9 +140,53 @@ test('Next metadata resolution keeps 404 defaults clear and public and private m
   assert.equal(rental.title.absolute, 'Laptop Rental in Pakistan | Laptops on Rent | i.Link Systems & Solutions');
   const branded = await resolveNested({ title: f.load('src/lib/metadata-copy.ts').titleForTemplate('i.Link Vanguard RTX 4070 Gaming PC') }, '/product/example');
   assert.equal(branded.title.absolute, 'i.Link Vanguard RTX 4070 Gaming PC | i.Link Systems & Solutions');
+  const nestedProduct = await resolveNested(productMetadata, '/product/example');
+  assert.equal(nestedProduct.openGraph.title.absolute, 'Example');
+  assert(nestedProduct.openGraph.images[0].url.endsWith('/example.jpg'));
+  assert(nestedProduct.twitter.images[0].url.endsWith('/example.jpg'));
+  assert.equal(rental.openGraph.title.absolute, 'Laptop Rental in Pakistan | Laptops on Rent | i.Link');
+  const studentMetadata = await f.load('src/app/(storefront)/laptops/student/page.tsx').generateMetadata({ searchParams: Promise.resolve({}) });
+  const student = await resolveNested(studentMetadata, '/laptops/student');
+  assert.equal(student.openGraph.title.absolute, studentMetadata.title);
+  assert.equal(student.openGraph.description, studentMetadata.description);
+  assert.equal(student.twitter.title.absolute, studentMetadata.title);
+  assert.equal(student.twitter.description, studentMetadata.description);
+  assert.equal(student.openGraph.url, 'https://ilink.com.pk/laptops/student');
+  assert(student.openGraph.images[0].url.endsWith('/brand/ilink-logo.jpeg'));
+  assert(student.twitter.images[0].url.endsWith('/brand/ilink-logo.jpeg'));
+  const studentPage2 = await f.load('src/app/(storefront)/laptops/student/page.tsx').generateMetadata({ searchParams: Promise.resolve({ page: '2' }) });
+  assert.equal(studentPage2.openGraph.url, '/laptops/student?page=2');
+  for (const [file, route] of [
+    ['src/app/(storefront)/about/page.tsx', '/about'],
+    ['src/app/(storefront)/contact/page.tsx', '/contact'],
+    ['src/app/(storefront)/business/page.tsx', '/business'],
+    ['src/app/(storefront)/shop/(catalog)/page.tsx', '/shop'],
+  ]) {
+    const page = f.load(file).metadata;
+    const resolved = await resolveNested(page, route);
+    assert.equal(resolved.openGraph.title.absolute, page.title, route);
+    assert.equal(resolved.twitter.description, page.description, route);
+    assert.equal(resolved.openGraph.url, `https://ilink.com.pk${route}`);
+  }
+  const blogMeta = await f.load('src/app/(storefront)/blog/page.tsx').generateMetadata({ searchParams: Promise.resolve({ category: 'Storage & Memory' }) });
+  assert.equal(blogMeta.robots.index, false);
+  assert.equal(blogMeta.openGraph.title, 'Storage & Memory Articles');
+  assert.equal(blogMeta.openGraph.url, '/blog?category=Storage%20%26%20Memory');
+  const articleMeta = await f.load('src/app/(storefront)/blog/[slug]/page.tsx').generateMetadata({ params: Promise.resolve({ slug: 'article' }) });
+  const article = await resolveNested(articleMeta, '/blog/article');
+  assert.equal(article.openGraph.title.absolute, 'Custom Article');
+  assert.equal(article.twitter.description, 'Custom article description');
+  assert(article.openGraph.images[0].url.endsWith('/article.jpg'));
   const categoryMetadata = await f.load('src/app/(storefront)/shop/[category]/page.tsx').generateMetadata({ params: Promise.resolve({ category: 'example' }), searchParams: Promise.resolve({}) });
   const category = await resolve(categoryMetadata, '/shop/example');
   assert.equal(category.alternates.canonical.url, 'https://ilink.com.pk/shop/example');
+  const nestedCategory = await resolveNested(categoryMetadata, '/shop/example');
+  assert.equal(nestedCategory.openGraph.title.absolute, 'Example category');
+  assert.equal(nestedCategory.twitter.description, 'Example category description');
+  const brandMetadata = await f.load('src/app/(storefront)/brands/[slug]/page.tsx').generateMetadata({ params: Promise.resolve({ slug: 'example' }), searchParams: Promise.resolve({}) });
+  const brand = await resolveNested(brandMetadata, '/brands/example');
+  assert.equal(brand.openGraph.title.absolute, 'Example Products in Pakistan');
+  assert.equal(brand.twitter.description, brandMetadata.description);
   const privatePage = await resolve(f.load('src/app/(storefront)/cart/layout.tsx').metadata, '/cart');
   assert.equal(privatePage.robots.basic, 'noindex, follow');
 });

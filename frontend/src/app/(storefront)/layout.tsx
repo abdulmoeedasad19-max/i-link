@@ -7,6 +7,7 @@ import { inter } from "@/lib/fonts";
 import { safeJsonLd } from "@/lib/utils";
 import { isStaging } from "@/lib/site-environment";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { SOCIAL_IMAGE_PATH } from "@/lib/social-metadata";
 import "../globals.css";
 
 const siteUrl = "https://ilink.com.pk";
@@ -54,9 +55,7 @@ export const metadata: Metadata = {
       "Pakistan's trusted technology retailer for genuine laptops, desktops, gaming PCs, networking, CCTV and enterprise IT solutions. Authorized reseller with official warranty.",
     images: [
       {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
+        url: SOCIAL_IMAGE_PATH,
         alt: "i.Link Systems & Solutions",
       },
     ],
@@ -66,7 +65,7 @@ export const metadata: Metadata = {
     title: "i.Link Systems & Solutions | Genuine Laptops, PCs & IT Solutions in Pakistan",
     description:
       "Pakistan's trusted technology retailer for genuine laptops, desktops, gaming PCs, networking, CCTV and enterprise IT solutions.",
-    images: ["/og-image.jpg"],
+    images: [SOCIAL_IMAGE_PATH],
   },
   robots: isStaging ? { index: false, follow: false } : {
     googleBot: {

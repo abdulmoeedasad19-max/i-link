@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import Link from "next/link";
 import { ArrowRight, Clock, Mail, Phone } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -12,10 +13,15 @@ import { siteConfig } from "@/lib/site-config";
 import { getAllCategories } from "@/lib/categories-repository";
 import { iconMap } from "@/lib/icon-map";
 
-export const metadata: Metadata = {
+const pageCopy = {
   title: "About Us",
   description:
     "i.Link Systems & Solutions is Pakistan's trusted technology retailer and authorized reseller of genuine laptops, desktop PCs, networking equipment, CCTV and IT accessories.",
+};
+
+export const metadata: Metadata = {
+  ...pageCopy,
+  ...socialMetadata({ ...pageCopy, url: "/about" }),
   alternates: { canonical: "/about" },
 };
 

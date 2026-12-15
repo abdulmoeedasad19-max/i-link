@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
-import { listingPage, listingMetadata } from "@/lib/listing-seo";
+import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import { categoryMetadataCopy } from "@/lib/metadata-copy";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -52,8 +53,10 @@ export async function generateMetadata({
   const resolvedSearchParams = await searchParams;
   const page = listingPage(resolvedSearchParams.page);
 
+  const copy = categoryMetadataCopy(category);
   return {
-    ...categoryMetadataCopy(category),
+    ...copy,
+    ...socialMetadata({ ...copy, url: listingCanonicalPath(`/shop/${slug}`, page) }),
     ...listingMetadata(`/shop/${slug}`, page, (await loadListing(slug, page)).total, CATEGORY_PAGE_SIZE),
   };
 }
