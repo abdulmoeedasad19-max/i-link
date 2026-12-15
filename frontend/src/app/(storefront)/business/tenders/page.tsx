@@ -35,8 +35,8 @@ export default function TendersPage() {
         </span>
         <PolicyP>
           Our business team supports government, corporate and institutional tenders for IT
-          equipment — genuine, warranty-backed laptops, desktops, networking gear, CCTV and
-          accessories, sourced directly from authorized distributors.
+          equipment — genuine laptops, desktops, networking gear, CCTV and accessories sourced
+          from official distributors. Warranty terms vary by product.
         </PolicyP>
       </div>
 

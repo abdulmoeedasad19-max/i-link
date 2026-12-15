@@ -11,7 +11,7 @@ import { siteConfig, contactAddresses, getMapsUrl } from "@/lib/site-config";
 const pageCopy = {
   title: "Contact Us",
   description:
-    "Get in touch with i.Link Systems & Solutions — call, email or visit us in Blue Area, Islamabad. Genuine laptops, PCs, networking and CCTV, with official warranty.",
+    "Get in touch with i.Link Systems & Solutions — call, email or visit us in Blue Area, Islamabad. Ask about products and applicable warranty terms.",
 };
 
 export const metadata: Metadata = {

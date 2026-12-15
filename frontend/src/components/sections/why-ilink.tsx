@@ -16,12 +16,12 @@ export const features = [
   {
     icon: BadgeCheck,
     title: "100% Genuine Products",
-    description: "Every item is sourced directly from authorized distributors — no grey imports, ever.",
+    description: "Our genuine products are sourced from official distributors.",
   },
   {
     icon: ShieldCheck,
-    title: "Official Warranty",
-    description: "Full manufacturer warranty coverage with local support on every purchase.",
+    title: "Warranty Information",
+    description: "Warranty coverage varies by product. Contact us to confirm the applicable terms.",
   },
   {
     icon: Truck,

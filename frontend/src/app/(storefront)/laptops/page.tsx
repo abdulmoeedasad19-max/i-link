@@ -264,7 +264,7 @@ export default async function LaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">For Office & Business</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Office laptops must handle multitasking, video conferencing, and extensive typing. Business laptops (like Dell Latitudes or HP ProBooks) offer better keyboards, extended warranties, and crucial security features like fingerprint readers.
+                  Office laptops must handle multitasking, video conferencing, and extensive typing. Business laptops (like Dell Latitudes or HP ProBooks) offer better keyboards and crucial security features like fingerprint readers.
                 </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
@@ -285,7 +285,7 @@ export default async function LaptopsPage({
               </div>
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Does i.Link Systems provide a warranty?</h3>
-                <p className="mt-2 text-sm text-slate">Yes, all our laptops are genuine and backed by official manufacturer warranties or our specific store warranty, depending on the exact product and condition. Detailed warranty information is available on every product page.</p>
+                <p className="mt-2 text-sm text-slate">Warranty coverage varies by product, whether new, used or refurbished. Contact i.Link to confirm the applicable terms for a specific laptop.</p>
               </div>
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Can I upgrade the RAM or Storage later?</h3>

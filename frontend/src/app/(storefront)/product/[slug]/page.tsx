@@ -238,7 +238,7 @@ export default async function ProductPage({
 
             <div className="mt-8 flex items-center gap-2.5 rounded-xl border border-light-gray bg-soft-gray px-4 py-3 text-sm text-navy">
               <ShieldCheck className="h-5 w-5 shrink-0 text-royal" aria-hidden="true" />
-              Genuine product backed by official manufacturer warranty.
+              Warranty coverage varies by product. Contact i.Link to confirm the applicable terms.
             </div>
 
             <Link

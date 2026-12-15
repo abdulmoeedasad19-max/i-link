@@ -111,7 +111,7 @@ export default async function ShopByCategory() {
           headingId="category-heading"
           eyebrow="Full Product Range"
           title="Shop by Category"
-          description="From everyday computing to enterprise infrastructure — find genuine, warranty-backed products across every category you need."
+          description="From everyday computing to enterprise infrastructure — explore genuine technology products across our categories."
         />
 
         <div className="mt-6 text-center">

@@ -323,7 +323,7 @@ export const footerLinks = {
     { name: "About i.Link", href: "/about" },
     { name: "Blog", href: "/blog" },
     { name: "Careers", href: "/careers" },
-    { name: "Authorized Brands", href: "/brands" },
+    { name: "Technology Brands", href: "/brands" },
     { name: "Store Locations", href: "/stores" },
   ],
   policies: [

@@ -16,7 +16,7 @@ import { iconMap } from "@/lib/icon-map";
 const pageCopy = {
   title: "About Us",
   description:
-    "i.Link Systems & Solutions is Pakistan's trusted technology retailer and authorized reseller of genuine laptops, desktop PCs, networking equipment, CCTV and IT accessories.",
+    "i.Link Systems & Solutions supplies genuine laptops, desktop PCs, networking equipment, CCTV and IT accessories sourced from official distributors.",
 };
 
 export const metadata: Metadata = {
@@ -71,18 +71,16 @@ export default async function AboutPage() {
           <SectionHeading
             headingId="who-we-are-heading"
             eyebrow="Who We Are"
-            title="An Authorized Reseller You Can Trust"
-            description="i.Link Systems & Solutions is an authorized reseller of genuine laptops, desktop PCs, networking equipment, CCTV and IT accessories, serving consumers and enterprises across Pakistan."
+            title="Your Technology Solutions Provider"
+            description="i.Link Systems & Solutions supplies genuine laptops, desktop PCs, networking equipment, CCTV and IT accessories sourced from official distributors."
             className="mx-auto max-w-3xl"
           />
 
           <FadeIn className="mx-auto mt-8 max-w-3xl text-center">
             <p className="leading-relaxed text-slate">
-              Every product we sell is sourced directly from official distributors — never grey
-              market — and ships in sealed manufacturer packaging with full warranty coverage
-              honored locally in Pakistan. Whether you&apos;re a home user, a gamer, a business or
-              a government department, we back every purchase with genuine hardware and real
-              after-sales support.
+              Our products are sourced from official distributors. Warranty coverage varies by
+              product, whether new, used or refurbished. Contact our team to confirm the applicable
+              terms for a specific item.
             </p>
           </FadeIn>
         </Container>

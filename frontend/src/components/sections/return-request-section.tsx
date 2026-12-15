@@ -43,7 +43,7 @@ export default function ReturnRequestSection({
       <h2 className="text-lg font-bold text-navy">Return Request</h2>
       <p className="mt-1 text-xs text-slate">
         Returns are available within 7 days of delivery for eligible unused products in original
-        packaging. Defective items are covered under manufacturer warranty — see our Warranty Policy.
+        packaging. Warranty coverage for defective items varies by product — see our Warranty Policy.
       </p>
 
       {latestRequest && (

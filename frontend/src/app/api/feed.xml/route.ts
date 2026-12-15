@@ -70,7 +70,7 @@ export async function GET() {
   <channel>
     <title>${escapeXml(siteConfig.name)} - Product Feed</title>
     <link>${escapeXml(siteConfig.url)}</link>
-    <description>Authorized reseller for genuine laptops, desktop PCs, networking, CCTV and enterprise IT in Pakistan.</description>
+    <description>Supplier of genuine laptops, desktop PCs, networking, CCTV and enterprise IT in Pakistan.</description>
 ${itemsXml}
   </channel>
 </rss>`;

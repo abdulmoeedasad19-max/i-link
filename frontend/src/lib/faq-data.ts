@@ -11,12 +11,12 @@ export const faqs: AccordionItemData[] = [
   {
     question: "Are your laptops, computers, and IT products 100% genuine?",
     answer:
-      "Yes. As a trusted computer store in Pakistan, i.Link Systems & Solutions is an authorized reseller for every brand we carry, sourcing laptops, PCs, networking gear, CCTV systems and accessories directly from official distributors — never grey market — and shipped in sealed manufacturer packaging.",
+      "i.Link Systems & Solutions supplies genuine laptops, PCs, networking gear, CCTV systems and accessories sourced from official distributors.",
   },
   {
-    question: "Do your products come with official manufacturer warranty?",
+    question: "What warranty applies to your products?",
     answer:
-      "Every product we sell comes with manufacturer warranty coverage, honored locally in Pakistan through the brand's official service network. Exact coverage and duration vary by product and brand — check the product listing or your order documentation, or contact our support team to confirm.",
+      "Warranty coverage and duration vary by product, whether new, used or refurbished. Contact our support team to confirm the applicable terms for a specific item.",
   },
   {
     question: "Do you deliver computer products across Pakistan?",

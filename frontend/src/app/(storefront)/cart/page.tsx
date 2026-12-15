@@ -23,8 +23,8 @@ export default function CartPage() {
             </span>
             <h1 className="mt-6 text-2xl font-bold text-navy sm:text-3xl">Your cart is empty</h1>
             <p className="mt-3 leading-relaxed text-slate">
-              Looks like you haven&apos;t added anything yet. Browse our catalog to find genuine,
-              warranty-backed products.
+              Looks like you haven&apos;t added anything yet. Browse our catalog to find genuine
+              technology products.
             </p>
             <div className="mt-8">
               <Button href="/shop" variant="primary" size="lg">

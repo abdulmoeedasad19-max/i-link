@@ -5,7 +5,7 @@ const items = [
   { icon: BadgeCheck, label: "Genuine Products" },
   { icon: Lock, label: "Secure Checkout" },
   { icon: Truck, label: "Nationwide Delivery" },
-  { icon: ShieldCheck, label: "Official Warranty" },
+  { icon: ShieldCheck, label: "Warranty Terms Vary" },
   { icon: Headset, label: "Expert Support" },
 ];
 

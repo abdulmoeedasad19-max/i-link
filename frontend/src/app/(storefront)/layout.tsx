@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     siteName: "i.Link Systems & Solutions",
     title: "i.Link Systems & Solutions | Genuine Laptops, PCs & IT Solutions in Pakistan",
     description:
-      "Pakistan's trusted technology retailer for genuine laptops, desktops, gaming PCs, networking, CCTV and enterprise IT solutions. Authorized reseller with official warranty.",
+      "Explore genuine laptops, desktops, gaming PCs, networking, CCTV and enterprise IT solutions from i.Link Systems & Solutions.",
     images: [
       {
         url: SOCIAL_IMAGE_PATH,

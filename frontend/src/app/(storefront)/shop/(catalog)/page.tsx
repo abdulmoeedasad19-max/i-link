@@ -8,7 +8,7 @@ import { getAllProducts } from "@/lib/products-repository";
 const pageCopy = {
   title: "Shop All Products",
   description:
-    "Browse genuine laptops, gaming PCs, networking gear, CCTV, storage, RAM and peripherals — all backed by official warranty, from i.Link Systems & Solutions.",
+    "Browse genuine laptops, gaming PCs, networking gear, CCTV, storage, RAM and peripherals from i.Link Systems & Solutions. Warranty terms vary by product.",
 };
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default async function ShopPage() {
           as="h1"
           eyebrow="Full Catalog"
           title="Shop All Products"
-          description="Browse our full range of genuine, warranty-backed technology products across every category."
+          description="Browse genuine technology products across our categories. Warranty coverage varies by product."
         />
 
         <div className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">

@@ -7,18 +7,18 @@ const canonicalPath = "/policies/warranty";
 export const metadata: Metadata = {
   title: "Warranty Policy",
   description:
-    "How manufacturer warranty coverage works on products purchased from i.Link Systems & Solutions.",
+    "Information about product-specific warranty terms for purchases from i.Link Systems & Solutions.",
   alternates: { canonical: canonicalPath },
   openGraph: {
     type: "website",
     title: "Warranty Policy",
-    description: "How manufacturer warranty coverage works on products purchased from i.Link Systems & Solutions.",
+    description: "Information about product-specific warranty terms for purchases from i.Link Systems & Solutions.",
     url: canonicalPath,
   },
   twitter: {
     card: "summary",
     title: "Warranty Policy",
-    description: "How manufacturer warranty coverage works on products purchased from i.Link Systems & Solutions.",
+    description: "Information about product-specific warranty terms for purchases from i.Link Systems & Solutions.",
   },
 };
 
@@ -27,29 +27,30 @@ export default function WarrantyPolicyPage() {
     <PolicyPage
       eyebrow="Policies"
       title="Warranty Policy"
-      description="How manufacturer warranty coverage works on products you buy from us."
+      description="Warranty coverage varies by product. Contact us to confirm the applicable terms."
       lastUpdated="August 20, 2026"
     >
       <PolicyP>
-        i.Link Systems &amp; Solutions is an authorized reseller sourcing products directly from
-        official distributors, never grey market. Products are sold with manufacturer warranty
-        coverage honored locally in Pakistan through each brand&rsquo;s official service network.
+        i.Link Systems &amp; Solutions supplies genuine products sourced from official distributors.
+        Warranty coverage varies by product, whether new, used or refurbished. Contact us to
+        confirm the applicable terms for a specific product.
       </PolicyP>
 
       <PolicyH2>Warranty Duration &amp; Coverage</PolicyH2>
       <PolicyP>
-        Warranty duration and what it covers varies by product, brand and category — there is no
-        single warranty period that applies to every item we sell. The applicable warranty period
-        for your specific product is stated on the product listing at the time of purchase, and is
-        also reflected in your order documentation. If you&rsquo;re unsure what applies to a product you
-        already own, contact our support team with your order number and we&rsquo;ll confirm the details.
+        Warranty duration and coverage vary by product, brand and category. There is no single
+        warranty period that applies to every item we sell. Applicable warranty terms are documented
+        on the purchase invoice. Customers can contact our support team to confirm warranty coverage
+        before purchasing. For an existing order, please provide your order number so we can review
+        the applicable details.
       </PolicyP>
 
       <PolicyH2>How Warranty Claims Work</PolicyH2>
       <PolicyP>
-        Manufacturer warranty claims are handled through the brand&rsquo;s own official local service
-        network. If you experience a fault with a product, contact our support team first — we can
-        help you understand the right next step for your specific product and brand.
+        If you experience a fault with a product, contact i.Link&apos;s support team first. We will
+        review the applicable warranty and purchase terms and advise you on the appropriate next
+        step for your specific product. Where a manufacturer warranty applies, we will guide you
+        through the relevant claim process.
       </PolicyP>
 
       <PolicyH2>What This Policy Doesn&rsquo;t Cover</PolicyH2>
@@ -63,8 +64,10 @@ export default function WarrantyPolicyPage() {
         <Link href="/returns" className="font-semibold text-royal hover:text-royal-600">
           Returns
         </Link>{" "}
-        process, which covers unused products within 7 days of delivery — not manufacturer defects
-        discovered after that window, which are handled under the manufacturer&rsquo;s warranty instead.
+        process, which covers eligible unused products within 7 days of delivery. Defective
+        products, including defects reported after seven days, are reviewed case by case according
+        to applicable warranty and purchase terms. This does not affect any other applicable
+        customer rights or existing obligations.
       </PolicyP>
 
       <PolicyH2>Contact Us</PolicyH2>

@@ -11,9 +11,9 @@ export default async function BrandMarquee() {
     <section aria-labelledby="reseller-heading" className="bg-white py-20 sm:py-24">
       <SectionHeading
         headingId="reseller-heading"
-        eyebrow="Authorized Distribution"
-        title="Authorized Reseller for World-Class Brands"
-        description="We proudly supply genuine products sourced directly from authorized distributors and manufacturers — ensuring authentic products, official warranties, and trusted after-sales support across Pakistan."
+        eyebrow="Technology Brands"
+        title="Genuine Products from Leading Brands"
+        description="Explore genuine technology products sourced from official distributors. Warranty terms vary by product."
         className="px-5"
       />
 
@@ -29,7 +29,7 @@ export default async function BrandMarquee() {
 
         <ul
           className="flex w-max animate-marquee items-center gap-12 hover:[animation-play-state:paused] sm:gap-16 lg:gap-20"
-          aria-label="Brands we are an authorized reseller for"
+          aria-label="Technology brands"
         >
           {brandLogos.map((brand) => (
             <li key={brand.id} className="shrink-0">

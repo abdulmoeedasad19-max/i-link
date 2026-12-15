@@ -35,7 +35,7 @@ const enterpriseCategoryNames = [
 ];
 
 const businessReasons = features.filter((f) =>
-  ["Business Solutions", "Official Warranty", "Expert Technical Support", "Best Prices in Pakistan"].includes(
+  ["Business Solutions", "Warranty Information", "Expert Technical Support", "Best Prices in Pakistan"].includes(
     f.title,
   ),
 );
@@ -59,8 +59,8 @@ export default async function BusinessPage() {
             </h1>
             <p className="mt-5 text-balance leading-relaxed text-white/75 sm:text-lg">
               Custom IT solutions and procurement support for organizations that demand
-              reliability, compliance and scale — backed by genuine products and official
-              warranty across every purchase.
+              reliability, compliance and scale — with genuine products sourced from official
+              distributors. Warranty coverage varies by product.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Button href="/business/quotation" variant="light" size="lg">

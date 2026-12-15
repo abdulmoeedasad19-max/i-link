@@ -8,19 +8,19 @@ import { brands as staticBrandNames } from "@/lib/site-config";
 const canonicalPath = "/brands";
 
 export const metadata: Metadata = {
-  title: "Authorized Brands",
-  description: "The brands i.Link Systems & Solutions is an authorized reseller for, sourced directly from official distributors.",
+  title: "Technology Brands",
+  description: "Explore technology brands offered by i.Link Systems & Solutions, with genuine products sourced from official distributors.",
   alternates: { canonical: canonicalPath },
   openGraph: {
     type: "website",
-    title: "Authorized Brands",
-    description: "The brands i.Link Systems & Solutions is an authorized reseller for.",
+    title: "Technology Brands",
+    description: "Explore technology brands and genuine products sourced from official distributors.",
     url: canonicalPath,
   },
   twitter: {
     card: "summary",
-    title: "Authorized Brands",
-    description: "The brands i.Link Systems & Solutions is an authorized reseller for.",
+    title: "Technology Brands",
+    description: "Explore technology brands and genuine products sourced from official distributors.",
   },
 };
 
@@ -40,8 +40,8 @@ export default async function BrandsPage() {
   return (
     <PolicyPage
       eyebrow="Company"
-      title="Authorized Brands"
-      description="We're an authorized reseller, sourcing every product directly from official distributors and manufacturers — never grey market."
+      title="Technology Brands"
+      description="Explore genuine products from technology brands, sourced from official distributors."
     >
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {withLogo.map((brand) => (
