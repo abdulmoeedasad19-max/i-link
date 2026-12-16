@@ -14,6 +14,7 @@ import {
 } from "@/app/admin/products/[id]/edit/image-actions";
 import type { AdminProductImage } from "@/lib/admin/products";
 import ProductImageUpload from "@/components/admin/products/product-image-upload";
+import ProductContentWarnings from "@/components/admin/products/product-content-warnings";
 
 const initialState: ImageActionState = {};
 
@@ -80,6 +81,7 @@ function ImageRow({
   const [isEditing, setIsEditing] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [rowError, setRowError] = useState<string | null>(null);
+  const [altText, setAltText] = useState(image.altText ?? "");
   const [editState, editAction, isSavingEdit] = useActionState(updateProductImage, initialState);
   // Adjusted during render (React's documented pattern for "respond to a
   // value changing"), not in a useEffect — avoids an extra render pass and
@@ -126,9 +128,12 @@ function ImageRow({
               name="altText"
               type="text"
               defaultValue={image.altText ?? undefined}
+              onChange={(e) => setAltText(e.target.value)}
               aria-invalid={Boolean(editState.errors?.altText)}
+              aria-describedby={`image-alt-advice-${image.id}`}
               className={inputClass(Boolean(editState.errors?.altText))}
             />
+            <ProductContentWarnings id={`image-alt-advice-${image.id}`} value={altText} />
           </Field>
           <div className="flex gap-2">
             <Button type="submit" variant="primary" size="sm" disabled={isSavingEdit}>
@@ -210,7 +215,7 @@ function ImageRow({
         </button>
         <button
           type="button"
-          onClick={() => setIsEditing(true)}
+          onClick={() => { setAltText(image.altText ?? ""); setIsEditing(true); }}
           title="Edit"
           aria-label="Edit image path and alt text"
           className="rounded-lg p-2 text-slate transition-colors hover:bg-soft-gray hover:text-royal"
@@ -243,12 +248,13 @@ function ImageRow({
 function AddImageForm({ productId }: { productId: string }) {
   const [state, formAction, isPending] = useActionState(createProductImage, initialState);
   const [formKey, setFormKey] = useState(0);
+  const [altText, setAltText] = useState("");
   const [prevState, setPrevState] = useState(state);
   if (state !== prevState) {
     setPrevState(state);
     // Remount the (uncontrolled) form on success so its fields clear —
     // there's no navigation here to do that for us.
-    if (!state.errors) setFormKey((k) => k + 1);
+    if (!state.errors) { setFormKey((k) => k + 1); setAltText(""); }
   }
 
   return (
@@ -276,9 +282,12 @@ function AddImageForm({ productId }: { productId: string }) {
             id="new-image-alt"
             name="altText"
             type="text"
+            onChange={(e) => setAltText(e.target.value)}
             aria-invalid={Boolean(state.errors?.altText)}
+            aria-describedby="new-image-alt-advice"
             className={inputClass(Boolean(state.errors?.altText))}
           />
+          <ProductContentWarnings id="new-image-alt-advice" value={altText} />
         </Field>
       </div>
       <Button type="submit" variant="secondary" size="sm" disabled={isPending}>

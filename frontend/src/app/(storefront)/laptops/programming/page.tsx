@@ -114,6 +114,7 @@ export default async function ProgrammingLaptopsPage({
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">

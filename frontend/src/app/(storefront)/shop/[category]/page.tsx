@@ -132,6 +132,7 @@ export default async function CategoryPage({
       <Container>
         <SectionHeading as="h1" eyebrow="Shop" title={category.name} description={category.description?.trim() || `Explore ${category.name} at i.Link Systems & Solutions.`} />
 
+        <h2 className="sr-only">Product listings</h2>
         {products.length > 0 ? (
           <>
             <div className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">

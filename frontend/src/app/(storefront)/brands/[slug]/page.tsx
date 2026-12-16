@@ -191,9 +191,9 @@ export default async function BrandPage({
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-royal/10 text-royal">
               <PackageSearch className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-navy">
+            <h2 className="mt-4 text-lg font-bold text-navy">
               More {brand.name} coming soon
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate">
               We&apos;re adding new products to this brand. In the meantime, contact our
               sales team for current availability and pricing.

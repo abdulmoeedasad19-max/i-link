@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Laptops Under PKR 50,000 in Pakistan",
-  description: "Find affordable laptops under 50,000 in Pakistan. Browse our dynamically updated inventory of budget-friendly active laptops.",
+  description: "Browse laptop listings under 50,000 in Pakistan and compare individual configurations for your needs.",
 };
 
 const loadListing = cache((page: number) => getLaptopsByMaxPrice(50000, page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function LaptopsUnder50kPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laptops Under PKR 50,000 in Pakistan",
-    description: "Find affordable laptops under 50,000 in Pakistan. Browse our dynamically updated inventory of budget-friendly active laptops.",
+    description: "Browse laptop listings under 50,000 in Pakistan and compare individual configurations for your needs.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {
@@ -114,6 +114,7 @@ export default async function LaptopsUnder50kPage({
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -150,7 +151,7 @@ export default async function LaptopsUnder50kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 50,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Compare the listed laptops with the tasks and software you intend to use. Explore: <Link href="/laptops/student" className="text-royal hover:underline">students</Link>.
+                Compare the listed laptops with the tasks and software you intend to use. Browse <Link href="/laptops/student" className="text-royal hover:underline">student laptops</Link> for study needs.
               </p>
             </div>
           </section>

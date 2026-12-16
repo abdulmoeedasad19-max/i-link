@@ -8,6 +8,7 @@ import type { AdminProductDetail } from "@/lib/admin/products";
 import ProductTagsInput from "@/components/admin/products/product-tags-input";
 import ProductSeoSection from "@/components/admin/products/product-seo-section";
 import ProductImageStagingUpload from "@/components/admin/products/product-image-staging-upload";
+import ProductContentWarnings from "@/components/admin/products/product-content-warnings";
 
 const initialState: ProductActionState = {};
 
@@ -34,6 +35,7 @@ export default function ProductForm({
   const [name, setName] = useState(product?.name ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
   const [description, setDescription] = useState(product?.description ?? "");
+  const [shortDescription, setShortDescription] = useState(product?.shortDescription ?? "");
   const [categoryId, setCategoryId] = useState(product?.categoryId ?? "");
 
   const stockInputRef = useRef<HTMLInputElement>(null);
@@ -99,12 +101,15 @@ export default function ProductForm({
               name="shortDescription"
               rows={6}
               defaultValue={product?.shortDescription ?? undefined}
+              onChange={(e) => setShortDescription(e.target.value)}
               placeholder={
                 "HP ProBook 640 G5\n\n• Intel Core i5-8265U Processor\n• 16GB DDR4 RAM\n• 512GB NVMe SSD\n• 14-inch Full HD Display"
               }
               aria-invalid={Boolean(errors.shortDescription)}
+              aria-describedby="short-description-advice"
               className={inputClass(Boolean(errors.shortDescription))}
             />
+            <ProductContentWarnings id="short-description-advice" value={shortDescription} />
           </Field>
           <p className="-mt-2.5 text-xs text-slate">
             Optional. Add a concise description or the key specifications customers should see
@@ -120,8 +125,10 @@ export default function ProductForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               aria-invalid={Boolean(errors.description)}
+              aria-describedby="description-advice"
               className={inputClass(Boolean(errors.description))}
             />
+            <ProductContentWarnings id="description-advice" value={description} />
           </Field>
 
           <div>

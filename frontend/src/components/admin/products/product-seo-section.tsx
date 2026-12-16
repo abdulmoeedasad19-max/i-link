@@ -7,6 +7,7 @@ import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Field, inputClass } from "@/components/ui/form-field";
 import { siteConfig } from "@/lib/site-config";
+import ProductContentWarnings from "@/components/admin/products/product-content-warnings";
 
 const SEO_TITLE_MAX = 60;
 const SEO_DESCRIPTION_MAX = 160;
@@ -85,8 +86,10 @@ export default function ProductSeoSection({
             onChange={(e) => setSeoDescription(e.target.value)}
             placeholder={fallbackDescription}
             aria-invalid={Boolean(errors?.seoDescription)}
+            aria-describedby="seo-description-advice"
             className={inputClass(Boolean(errors?.seoDescription))}
           />
+          <ProductContentWarnings id="seo-description-advice" value={seoDescription} />
         </Field>
       </div>
     </details>

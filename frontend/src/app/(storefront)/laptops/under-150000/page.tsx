@@ -114,6 +114,7 @@ export default async function LaptopsUnder150kPage({
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -150,7 +151,7 @@ export default async function LaptopsUnder150kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 150,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Compare individual laptops with the requirements of your work or study. Explore: <Link href="/laptops/business" className="text-royal hover:underline">business</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link>.
+                Compare individual laptops with the requirements of your work or study. Explore: <Link href="/laptops/business" className="text-royal hover:underline">business laptops</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
               </p>
             </div>
           </section>
@@ -177,7 +178,7 @@ export default async function LaptopsUnder150kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">A Note on Dedicated Graphics</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                For graphics-intensive software, check its requirements and verify the graphics hardware of the specific product. Explore: <Link href="/laptops/gaming" className="text-royal hover:underline">gaming or workstation laptops</Link>.
+                For graphics-intensive software, check its requirements and verify the graphics hardware of the specific product. Browse <Link href="/laptops/gaming" className="text-royal hover:underline">gaming laptops</Link>.
               </p>
             </div>
           </section>

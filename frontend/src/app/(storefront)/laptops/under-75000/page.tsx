@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Laptops Under PKR 75,000 in Pakistan",
-  description: "Find affordable laptops under 75,000 in Pakistan. Browse our dynamically updated inventory of budget-friendly active laptops.",
+  description: "Browse laptop listings under 75,000 in Pakistan and compare individual configurations for your needs.",
 };
 
 const loadListing = cache((page: number) => getLaptopsByMaxPrice(75000, page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function LaptopsUnder75kPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laptops Under PKR 75,000 in Pakistan",
-    description: "Find affordable laptops under 75,000 in Pakistan. Browse our dynamically updated inventory of budget-friendly active laptops.",
+    description: "Browse laptop listings under 75,000 in Pakistan and compare individual configurations for your needs.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {
@@ -114,6 +114,7 @@ export default async function LaptopsUnder75kPage({
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -150,7 +151,7 @@ export default async function LaptopsUnder75kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 75,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Compare the listed configurations with your intended tasks and software requirements. Explore: <Link href="/laptops/student" className="text-royal hover:underline">university students</Link>, <Link href="/laptops/office" className="text-royal hover:underline">office work</Link>.
+                Compare the listed configurations with your intended tasks and software requirements. Browse <Link href="/laptops/student" className="text-royal hover:underline">student laptops</Link> or <Link href="/laptops/office" className="text-royal hover:underline">office laptops</Link>.
               </p>
             </div>
           </section>
@@ -173,7 +174,7 @@ export default async function LaptopsUnder75kPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Features and Condition</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                Examine each laptop&apos;s condition, ports and physical features rather than assuming the same build across models. Explore: <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad</Link>.
+                Examine each laptop&apos;s condition, ports and physical features rather than assuming the same build across models. Browse <Link href="/brands/dell" className="text-royal hover:underline">Dell products</Link> and <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo products</Link>.
               </p>
               </div>
             </div>

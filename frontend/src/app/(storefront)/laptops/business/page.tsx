@@ -106,17 +106,18 @@ export default async function BusinessLaptopsPage({
           <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/brands/hp" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              HP Business Laptops
+              HP products
             </Link>
             <Link href="/brands/dell" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              Dell Business Laptops
+              Dell products
             </Link>
             <Link href="/brands/lenovo" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              Lenovo ThinkPads
+              Lenovo products
             </Link>
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -156,7 +157,7 @@ export default async function BusinessLaptopsPage({
                 Start with your work applications and compare the listed processor, memory, storage, screen and ports for each laptop.
               </p>
               <p className="mt-4">
-                Explore these brands and confirm the features and availability of the individual model. Explore: <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude</Link>.
+                Compare individual configurations and confirm availability. Browse <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo products</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP products</Link>, or <Link href="/brands/dell" className="text-royal hover:underline">Dell products</Link>.
               </p>
             </div>
           </section>

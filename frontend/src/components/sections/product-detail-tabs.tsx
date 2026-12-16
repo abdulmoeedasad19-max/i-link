@@ -8,7 +8,7 @@
 // the `hidden` attribute, not conditional rendering) so switching tabs
 // never re-fetches anything and never discards in-progress state in the
 // review form.
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
 export default function ProductDetailTabs({
   description,
@@ -22,6 +22,21 @@ export default function ProductDetailTabs({
   preserveOwnerReview?: boolean;
 }) {
   const [active, setActive] = useState<"description" | "reviews">("description");
+  const descriptionRef = useRef<HTMLButtonElement>(null);
+  const reviewsRef = useRef<HTMLButtonElement>(null);
+
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (preserveOwnerReview) return;
+    let next: "description" | "reviews";
+    if (event.key === "Home") next = "description";
+    else if (event.key === "End") next = "reviews";
+    else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      next = active === "description" ? "reviews" : "description";
+    } else return;
+    event.preventDefault();
+    setActive(next);
+    (next === "description" ? descriptionRef : reviewsRef).current?.focus();
+  }
 
   return (
     <div className="mt-16">
@@ -31,8 +46,11 @@ export default function ProductDetailTabs({
           type="button"
           role="tab"
           id="tab-description"
+          ref={descriptionRef}
           aria-selected={active === "description"}
           aria-controls="panel-description"
+          tabIndex={preserveOwnerReview ? undefined : active === "description" ? 0 : -1}
+          onKeyDown={onTabKeyDown}
           onClick={() => setActive("description")}
           className={`-mb-px border-b-2 px-1 pb-3.5 text-sm font-bold transition-colors ${
             active === "description" ? "border-royal text-navy" : "border-transparent text-slate hover:text-navy"
@@ -44,8 +62,11 @@ export default function ProductDetailTabs({
           type="button"
           role="tab"
           id="tab-reviews"
+          ref={reviewsRef}
           aria-selected={active === "reviews"}
           aria-controls="panel-reviews"
+          tabIndex={preserveOwnerReview ? undefined : active === "reviews" ? 0 : -1}
+          onKeyDown={onTabKeyDown}
           onClick={() => setActive("reviews")}
           className={`-mb-px border-b-2 px-1 pb-3.5 text-sm font-bold transition-colors ${
             active === "reviews" ? "border-royal text-navy" : "border-transparent text-slate hover:text-navy"
@@ -55,10 +76,10 @@ export default function ProductDetailTabs({
         </button>
       </div>
 
-      <div id="panel-description" role="tabpanel" aria-labelledby="tab-description" hidden={active !== "description"} className="pt-8">
+      <div id="panel-description" role="tabpanel" aria-labelledby="tab-description" tabIndex={preserveOwnerReview ? undefined : 0} hidden={active !== "description"} className="pt-8">
         {description}
       </div>
-      <div id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden={active !== "reviews"} className="pt-8">
+      <div id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" tabIndex={preserveOwnerReview ? undefined : 0} hidden={active !== "reviews"} className="pt-8">
         {reviews}
       </div>
     </div>

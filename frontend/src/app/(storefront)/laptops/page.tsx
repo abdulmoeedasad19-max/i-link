@@ -169,16 +169,16 @@ export default async function LaptopsPage({
 
         {/* Brands Navigation */}
         <div className="mb-12">
-          <h2 className="mb-6 text-xl font-bold text-navy">Shop Laptops by Brand</h2>
+          <h2 className="mb-6 text-xl font-bold text-navy">Shop Products by Brand</h2>
           <div className="flex flex-wrap gap-3">
             <Link href="/brands/hp" className="rounded-full border border-light-gray bg-white px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              HP Laptops
+              HP Products
             </Link>
             <Link href="/brands/dell" className="rounded-full border border-light-gray bg-white px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              Dell Laptops
+              Dell Products
             </Link>
             <Link href="/brands/lenovo" className="rounded-full border border-light-gray bg-white px-6 py-2.5 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
-              Lenovo Laptops
+              Lenovo Products
             </Link>
           </div>
         </div>

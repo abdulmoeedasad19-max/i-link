@@ -114,6 +114,7 @@ export default async function LaptopsUnder100kPage({
           </div>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
@@ -183,7 +184,7 @@ export default async function LaptopsUnder100kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Is this the Right Range for You?</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                The budget pages overlap because each uses a maximum price. A higher ceiling does not guarantee a particular specification or performance. Explore: <Link href="/laptops/under-50000" className="text-royal hover:underline">laptops under 50,000</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link>.
+                The budget pages overlap because each uses a maximum price. A higher ceiling does not guarantee a particular specification or performance. Explore: <Link href="/laptops/under-50000" className="text-royal hover:underline">laptops under 50,000</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
               </p>
             </div>
           </section>

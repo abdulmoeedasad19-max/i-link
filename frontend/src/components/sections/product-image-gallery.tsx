@@ -9,6 +9,7 @@
 // before, just at the new 3:4 ratio.
 import { useState } from "react";
 import Image from "next/image";
+import { generatedProductImageAlt } from "@/lib/product-image-alt";
 
 export type GalleryImage = { url: string; altText: string | null };
 
@@ -25,6 +26,7 @@ export default function ProductImageGallery({
 }) {
   const [selected, setSelected] = useState(0);
   const active = images[selected] ?? images[0];
+  const editorialOrName = active.altText?.trim() || productName;
 
   return (
     <div>
@@ -34,7 +36,7 @@ export default function ProductImageGallery({
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-light-gray bg-soft-gray">
         <Image
           src={active.url}
-          alt={preserveOwnerReview ? (active.altText || (selected === 0 ? productName : `${productName} - View ${selected + 1}`)) : (active.altText?.trim() || productName)}
+          alt={preserveOwnerReview ? (active.altText || (selected === 0 ? productName : `${productName} - View ${selected + 1}`)) : (active.altText?.trim() ? editorialOrName : generatedProductImageAlt(productName))}
           fill
           priority
           quality={85}

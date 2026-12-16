@@ -30,6 +30,7 @@ export default async function ShopPage() {
           description="Browse genuine technology products across our categories. Warranty coverage varies by product."
         />
 
+        <h2 className="sr-only">Product listings</h2>
         <div className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {products.map((product, index) => (
             <ProductCard key={product.id} product={product} priority={index < 4} />

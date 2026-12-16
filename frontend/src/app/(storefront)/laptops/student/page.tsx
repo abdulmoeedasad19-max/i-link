@@ -106,6 +106,7 @@ export default async function StudentLaptopsPage({
           <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
         </div>
 
+        <h2 className="sr-only">Laptop listings</h2>
         {products.length > 0 ? (
           <>
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
