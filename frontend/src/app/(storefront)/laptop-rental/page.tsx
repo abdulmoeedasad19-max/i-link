@@ -148,7 +148,7 @@ export default async function LaptopRentalPage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg text-slate-300 sm:text-xl leading-relaxed">
-                i.Link provides laptop rental for events, training and temporary business requirements, primarily in Islamabad. Requests elsewhere in Pakistan depend on the customer&apos;s needs and arrangements.
+                i.Link provides laptop rental for events, seminars, conferences, corporate training, workshops and temporary business requirements, primarily in Islamabad. Requests elsewhere in Pakistan depend on the customer&apos;s needs and arrangements.
               </p>
               
               <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -329,7 +329,7 @@ export default async function LaptopRentalPage() {
               Business & Event Laptop Rental in Pakistan
             </h2>
             <p className="text-slate leading-relaxed text-sm sm:text-base">
-              i.Link Systems & Solutions provides laptop rental for events, workshops, corporate training and temporary business setups, primarily in Islamabad. Requests elsewhere in Pakistan depend on customer requirements and arrangements. The minimum rental period is one day, and deposit requirements depend on the arrangement. Contact us with your dates, location, quantity and specifications for a quotation.
+              i.Link Systems & Solutions provides laptop rental for events, seminars, conferences, workshops, corporate training and temporary business setups, primarily in Islamabad. Requests elsewhere in Pakistan depend on customer requirements and arrangements. The minimum rental period is one day, and deposit requirements depend on the arrangement. Rental requests are handled through a quotation rather than standard retail checkout. Contact us with your dates, location, quantity and specifications.
             </p>
             <p className="mt-4 text-slate leading-relaxed text-sm sm:text-base">For an exam, a temporary replacement or an event needing 25, 50 or 100 laptops, tell us the intended use and dates; quantities and configurations are subject to availability. Need projection too? Discuss a combined requirement or explore <Link href="/projector-rental" className="font-semibold text-royal hover:underline">projector rental</Link>.</p>
           </div>
