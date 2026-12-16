@@ -1,5 +1,7 @@
 # Category 04 corrective execution
 
+**Final release update:** the five content changes were subsequently observed on the live pages. See `checkpoint-and-verification.md` and the single consolidated `final-owner-actions.md` for current status; the action table and release follow-up below are historical.
+
 16 December 2026. This updates the accepted 7 PASS / 15 PARTIAL baseline; earlier report sections remain historical where superseded here. Product evidence is `product-verification.json` (public, point-in-time HTML and JSON-LD extraction). It records claims as published, not independent confirmation of stock, condition, testing, specifications or delivery.
 
 ## Partial checkpoint dispositions
@@ -50,4 +52,10 @@ The build invokes `generateStaticParams()` on `/blog/[slug]`, which queries publ
 | Product facts, #11/19/20 | Review published configurations, condition, testing and delivery claims against current product records and physical inventory, especially the 22 affected descriptions | Factual verification and record-specific edits |
 | Search Console, #4/5 | Export Web Search Performance Queries and Pages as CSV for the latest full 90 days, with recorded dates, property, country and device filters. For exact queries `cheap laptop for students`, `best laptops for students`, `best laptop for work`, `laptop on rent`, and `projector on rent`, export the query-filtered Pages tab separately with clicks, impressions, CTR and position. Use identical filters; record missing rows as missing. | Current opportunity prioritization, not safe content edits |
 | New substantial public content, #15 | Review proposed briefs in the strategy report and approve specific new claims or out-of-scope pages before publication | Future publication |
-| Release evidence, #14 | Supply an accessible supported browser or deployment/build logs if unavailable in this environment; identify exact deployed revision | Interactive verification and deployment confirmation |
+| Release evidence, #14 | Supply an accessible supported browser for mobile and interaction testing. If deployment remains pending, provide existing deployment logs or build ID and investigate the existing workflow | Interactive verification and deployment confirmation |
+
+## Release follow-up
+
+The five pages and Category 04 reports were committed as `aaaa08d` and pushed to `origin/main`. The existing remote main was at `a78fe0d` before the push. The production build completed after the final content changes, and local server HTML displayed all five changes. An initial local hub request returned 500 with Prisma P2028 transaction-start timeout; a retry and a later fresh-server request returned 200. Its underlying cause is unknown. Local checkout redirected to login and emitted an UntrustedHost warning for 127.0.0.1; this does not verify authenticated checkout. Browser-host and native-pipe unavailability prevented interactive and mobile checks.
+
+Following the push, all five public routes returned 200, but none contained its expected new wording. A second check approximately 30 seconds later again returned 200 for the laptop hub and projector rental, without the new wording. These are bounded observations; cached content or pending deployment cannot be distinguished without build logs. The push is confirmed, but deployment, exact live revision and production content are **not verified**. No order or enquiry was sent. This release follow-up is a post-commit local report update.
