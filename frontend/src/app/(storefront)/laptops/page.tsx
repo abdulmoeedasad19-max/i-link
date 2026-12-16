@@ -253,7 +253,25 @@ export default async function LaptopsPage({
               </p>
               <p className="mt-4">For a temporary requirement, explore <Link href="/laptop-rental" className="text-royal hover:underline">laptop rental</Link> and request a quotation for your dates and specifications.</p>
               <p className="mt-4">i.Link tests every laptop before sale and delivers laptops across Pakistan. Delivery charges depend on the order and delivery requirements; confirm the details before ordering.</p>
+              <p className="mt-4">If you need Windows 11, check the individual laptop against <a href="https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements" className="text-royal hover:underline">Microsoft&apos;s Windows 11 requirements</a>, including processor, firmware and TPM. Your applications may have additional requirements.</p>
             </div>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-bold text-navy mb-4">New, used or refurbished laptops</h2>
+            <p className="mb-4 text-slate">Confirm the condition and specifications of the individual laptop before buying; the terms below describe i.Link&apos;s general laptop warranty.</p>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[32rem] text-left text-sm text-slate">
+                <caption className="sr-only">Laptop condition and warranty comparison</caption>
+                <thead><tr className="border-b border-light-gray text-navy"><th scope="col" className="p-3">Condition</th><th scope="col" className="p-3">What to check</th><th scope="col" className="p-3">General warranty</th></tr></thead>
+                <tbody>
+                  <tr className="border-b border-light-gray"><th scope="row" className="p-3 text-navy">New</th><td className="p-3">Confirm configuration and applicable terms.</td><td className="p-3">Applicable manufacturer or company warranty.</td></tr>
+                  <tr className="border-b border-light-gray"><th scope="row" className="p-3 text-navy">Used</th><td className="p-3">Ask about the individual item&apos;s condition and battery.</td><td className="p-3">Seven-day checking warranty.</td></tr>
+                  <tr><th scope="row" className="p-3 text-navy">Refurbished</th><td className="p-3">Ask what work was performed and confirm its current condition.</td><td className="p-3">Seven-day checking warranty.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm text-slate">Repair, replacement or refund is available as applicable. Contact i.Link to confirm the terms for a specific laptop.</p>
           </section>
 
           <section>

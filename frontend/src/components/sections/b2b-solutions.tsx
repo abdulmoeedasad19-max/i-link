@@ -31,9 +31,9 @@ export const services = [
   { icon: FileCheck2, name: "Tender Services", description: "End-to-end support for public and private sector tenders." },
   { icon: Package, name: "Bulk Orders", description: "Volume procurement with priority fulfillment and logistics." },
   { icon: Users, name: "Dedicated Account Managers", description: "A single point of contact for every stage of your project." },
-  { icon: BadgeCheck, name: "Genuine Products", description: "Genuine products sourced from official distributors. Warranty terms vary by product." },
-  { icon: Percent, name: "Volume Pricing", description: "Tiered discounts that scale with your organization's needs." },
-  { icon: Wrench, name: "Project Deployment", description: "On-site setup, configuration and rollout by certified engineers." },
+  { icon: BadgeCheck, name: "Genuine Products", description: "Warranty terms vary by product; contact us to confirm the applicable terms." },
+  { icon: Percent, name: "Volume Pricing", description: "Discuss quantities and requirements for a tailored quotation." },
+  { icon: Wrench, name: "Project Deployment", description: "Discuss setup and deployment requirements with our team." },
 ];
 
 export default function B2BSolutions() {

@@ -13,7 +13,7 @@ export default async function BrandMarquee() {
         headingId="reseller-heading"
         eyebrow="Technology Brands"
         title="Genuine Products from Leading Brands"
-        description="Explore genuine technology products sourced from official distributors. Warranty terms vary by product."
+        description="Explore technology products by brand. Warranty terms vary by product."
         className="px-5"
       />
 

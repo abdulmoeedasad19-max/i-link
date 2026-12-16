@@ -16,7 +16,7 @@ export const features = [
   {
     icon: BadgeCheck,
     title: "100% Genuine Products",
-    description: "Our genuine products are sourced from official distributors.",
+    description: "Explore products from a range of technology brands.",
   },
   {
     icon: ShieldCheck,
@@ -25,8 +25,8 @@ export const features = [
   },
   {
     icon: Truck,
-    title: "Fast Nationwide Delivery",
-    description: "Reliable, tracked shipping to every major city and town across Pakistan.",
+    title: "Laptop Delivery Across Pakistan",
+    description: "Laptop delivery charges depend on the order and delivery requirements.",
   },
   {
     icon: Briefcase,
@@ -36,7 +36,7 @@ export const features = [
   {
     icon: Headset,
     title: "Expert Technical Support",
-    description: "Certified technicians available to help you choose, configure and maintain your systems.",
+    description: "Contact our team for technical support and repair services.",
   },
   {
     icon: Lock,
@@ -63,7 +63,7 @@ export default function WhyILink() {
           headingId="why-heading"
           eyebrow="Why Choose Us"
           title="Why i.Link Systems & Solutions"
-          description="Two decades of trust, built on genuine products and service that stands behind every sale."
+          description="Explore technology products, laptop rental and support from our Islamabad business."
           className="[&_h2]:text-white [&_p]:text-white/65"
         />
 

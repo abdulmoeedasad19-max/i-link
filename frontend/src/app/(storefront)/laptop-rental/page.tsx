@@ -54,7 +54,7 @@ const benefits = [
 const faqs = [
   {
     question: "How much does it cost to rent a laptop in Pakistan?",
-    answer: "Laptop rental typically ranges from PKR 1,000 to PKR 2,500 per laptop per day. The final price depends on the laptop model, specifications, rental duration, quantity, and specific event requirements."
+    answer: "Laptop rental pricing depends on the model, specifications, rental duration, quantity, location and requirements. Contact i.Link for a quotation."
   },
   {
     question: "What affects laptop rental pricing?",
@@ -70,7 +70,7 @@ const faqs = [
   },
   {
     question: "Do you offer customized rates for bulk quantities?",
-    answer: "Yes, customers renting larger quantities or requiring laptops for an extended period can receive customized, discounted rental rates. Contact us on WhatsApp for a tailored quote."
+    answer: "Contact i.Link with the quantity and rental period for a customized quotation."
   },
   {
     question: "Which cities do you serve?",
@@ -170,11 +170,7 @@ export default async function LaptopRentalPage() {
             <FadeIn>
               <h2 className="text-3xl font-bold text-navy">Laptop Rental Pricing</h2>
               <div className="mt-6 flex flex-col items-center justify-center gap-3">
-                <span className="text-sm font-bold uppercase tracking-widest text-slate">Indicative Rates</span>
-                <span className="text-4xl font-extrabold text-royal sm:text-5xl">
-                  PKR 1,000 - 2,500
-                </span>
-                <span className="text-lg font-medium text-slate">per laptop / per day</span>
+                <span className="text-2xl font-extrabold text-royal sm:text-3xl">Request a tailored quotation</span>
               </div>
               <p className="mt-6 text-base text-slate leading-relaxed">
                 Rental rates vary depending on laptop model and specifications, quantity, rental duration, location and event requirements.

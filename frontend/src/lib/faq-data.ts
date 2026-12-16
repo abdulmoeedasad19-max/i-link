@@ -9,9 +9,9 @@ import type { AccordionItemData } from "@/components/ui/accordion";
 
 export const faqs: AccordionItemData[] = [
   {
-    question: "Are your laptops, computers, and IT products 100% genuine?",
+    question: "What products does i.Link sell?",
     answer:
-      "i.Link Systems & Solutions supplies genuine laptops, PCs, networking gear, CCTV systems and accessories sourced from official distributors.",
+      "i.Link Systems & Solutions sells laptops, PCs, networking gear, CCTV systems and accessories. Laptop options include new, used and refurbished models; confirm the condition of each item.",
   },
   {
     question: "What warranty applies to your products?",
@@ -21,12 +21,12 @@ export const faqs: AccordionItemData[] = [
   {
     question: "Do you deliver computer products across Pakistan?",
     answer:
-      "Yes, we deliver nationwide to all major cities and towns across all four provinces, with tracked and insured shipping on every order.",
+      "i.Link delivers laptops across Pakistan. Delivery charges depend on the order and delivery requirements; contact the team to confirm the arrangements.",
   },
   {
     question: "How long does delivery take in Pakistan?",
     answer:
-      "Most orders within major cities arrive in 1–3 business days. Delivery to other cities and towns typically takes 3–5 business days depending on location.",
+      "Delivery timing depends on the order and destination. Contact i.Link to discuss the expected timing for your order.",
   },
   {
     question: "What payment methods do you accept?",
@@ -51,7 +51,7 @@ export const faqs: AccordionItemData[] = [
   {
     question: "Do you offer bulk discounts for businesses and corporate orders?",
     answer:
-      "Yes, we offer tiered volume pricing on bulk orders for businesses, government departments and educational institutions. Share your requirements with our business team and we'll prepare a competitive quotation.",
+      "Businesses, government departments and educational institutions can share their quantity and requirements with i.Link for a quotation.",
   },
   {
     question: "Can businesses request a quotation for IT equipment?",
@@ -61,7 +61,7 @@ export const faqs: AccordionItemData[] = [
   {
     question: "Do you provide networking and CCTV installation services?",
     answer:
-      "Yes, our certified technical team offers on-site installation, configuration and deployment for networking infrastructure and CCTV surveillance systems for businesses of any size.",
+      "Contact our team to discuss installation, configuration and deployment requirements for networking and CCTV equipment.",
   },
   {
     question: "Do you sell gaming PCs, gaming laptops, and gaming components?",
@@ -76,7 +76,7 @@ export const faqs: AccordionItemData[] = [
   {
     question: "Can I get technical support after purchasing a product?",
     answer:
-      "Yes. Our certified technicians are available to help you choose, configure and maintain your systems even after purchase — reach our support team by phone or email during business hours, Monday to Saturday, 10am–8pm.",
+      "i.Link provides technical support and repair services. Minor after-sales problems are resolved without an additional charge; major repairs may incur charges. Contact the team to discuss the issue.",
   },
 ];
 

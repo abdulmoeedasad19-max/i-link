@@ -84,12 +84,13 @@ export const viewport: Viewport = {
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ComputerStore"],
+  "@id": `${siteUrl}/#business`,
   name: "i.Link Systems & Solutions",
   url: siteUrl,
   logo: `${siteUrl}/brand/ilink-logo.jpeg`,
   telephone: "+92 331 8852808",
   description:
-    "Islamabad, Pakistan technology and IT equipment store specializing in laptop sales (Dell, HP, Lenovo), desktop PCs, networking equipment, CCTV, and IT accessories.",
+    "i.Link Systems & Solutions sells laptops and other IT equipment in Pakistan and offers laptop and projector rental primarily in Islamabad.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Office #07, Basement Azeem Mansion Plaza, Fazal ul Haq Road, Blue Area",
