@@ -8,4 +8,4 @@
 4. **Exact deployment identity — optional.** The owner-confirmed wording is now visible on all three production pages. If exact commit attribution is needed, inspect the existing Hostinger deployment log or build ID to confirm `b532193` or a descendant; public page content does not establish the deployed revision.
 5. **Future substantial content — checkpoint 15.** Review proposed briefs before publishing substantial new pages or new business claims. Existing historical Search Console evidence remains usable; no repeat export is requested. The newer 16 December workbook was not available in the authorized workspace.
 
-The category is **provisionally closed**, with 16 PASS and 6 PARTIAL checkpoints. Full closure requires the remaining evidence and verification; no change in rankings, traffic or conversions is claimed.
+The owner has **accepted Category 04 as provisionally closed**, with 16 PASS and 6 PARTIAL checkpoints. Preserve the unresolved actions above for future consolidated verification. Full closure requires the remaining evidence and verification; no change in rankings, traffic or conversions is claimed.
