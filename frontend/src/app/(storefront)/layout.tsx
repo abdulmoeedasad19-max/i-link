@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | i.Link Systems & Solutions",
   },
   description:
-    "Shop genuine laptops, desktop PCs, gaming rigs, networking gear, CCTV and IT accessories from HP, Dell, Lenovo, ASUS and more. Trusted by 250,000+ customers and businesses across Pakistan for enterprise IT solutions, bulk procurement and nationwide delivery.",
+    "Shop laptops, desktop PCs, gaming rigs, networking gear, CCTV and IT accessories from i.Link Systems & Solutions in Islamabad. Laptop delivery is available across Pakistan; charges depend on the order.",
   keywords: [
     "buy laptops in Pakistan",
     "gaming PC Pakistan",

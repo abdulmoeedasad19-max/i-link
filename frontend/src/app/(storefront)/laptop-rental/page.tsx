@@ -147,7 +147,7 @@ export default async function LaptopRentalPage() {
                 </span>
               </h1>
               <p className="mt-6 max-w-xl text-lg text-slate-300 sm:text-xl leading-relaxed">
-                Based in Islamabad, i.Link provides laptop rental services for events, seminars, conferences, corporate training, workshops and temporary business requirements, with rental support for customers across Pakistan.
+                i.Link provides laptop rental for events, training and temporary business requirements, primarily in Islamabad. Requests elsewhere in Pakistan depend on the customer&apos;s needs and arrangements.
               </p>
               
               <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -294,7 +294,7 @@ export default async function LaptopRentalPage() {
                   </li>
                   <li>
                     <strong className="block text-white mb-1 font-semibold text-base">Pickup & Delivery</strong>
-                    For laptop rental in Islamabad, you can pick up directly from our physical locations in Blue Area. We also provide nationwide delivery across major cities and towns for your laptop rental Pakistan requirements.
+                    For laptop rental in Islamabad, discuss pickup at our Blue Area locations. Requests elsewhere in Pakistan depend on your requirements and the arrangements agreed with i.Link.
                   </li>
                 </ul>
               </div>
@@ -332,7 +332,7 @@ export default async function LaptopRentalPage() {
               Business & Event Laptop Rental in Pakistan
             </h2>
             <p className="text-slate leading-relaxed text-sm sm:text-base">
-              i.Link Systems & Solutions provides professional laptop rental services. Based in Blue Area, Islamabad, we supply equipment for events, seminars, workshops, corporate training, temporary business setups, and bulk requirements. Our indicative rental pricing ranges from PKR 1,000 to 2,500 per laptop per day. All rental requirements are handled through a custom quotation and request process rather than standard retail checkout. Customers can pick up units directly from our Islamabad location, and we also offer nationwide delivery across major cities and towns in Pakistan. Available laptop configurations cover a wide range of needs, including standard business models and high-performance options.
+              i.Link Systems & Solutions provides laptop rental for events, workshops, corporate training and temporary business setups, primarily in Islamabad. Requests elsewhere in Pakistan depend on customer requirements and arrangements. The minimum rental period is one day, and deposit requirements depend on the arrangement. Contact us with your dates, location, quantity and specifications for a quotation.
             </p>
           </div>
         </Container>
