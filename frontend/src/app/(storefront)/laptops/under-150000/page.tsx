@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Laptops Under PKR 150,000 in Pakistan",
-  description: "Find premium laptops under 150,000 in Pakistan. Browse our dynamically updated inventory of high-performance active laptops.",
+  description: "Browse laptop listings priced at or below PKR 150,000 in Pakistan. Compare each model's configuration, condition and availability.",
 };
 
 const loadListing = cache((page: number) => getLaptopsByMaxPrice(150000, page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function LaptopsUnder150kPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laptops Under PKR 150,000 in Pakistan",
-    description: "Find premium laptops under 150,000 in Pakistan. Browse our dynamically updated inventory of high-performance active laptops.",
+    description: "Browse laptop listings priced at or below PKR 150,000 in Pakistan. Compare each model's configuration, condition and availability.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {
@@ -167,7 +167,7 @@ export default async function LaptopsUnder150kPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Features and Condition</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                Compare the features of the individual laptop and confirm any security or portability needs before ordering. Explore: <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude 7000 series</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook 800 series</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad T-Series</Link>, <Link href="/laptops/under-100000" className="text-royal hover:underline">under 100,000</Link>.
+                Compare the features of the individual laptop and confirm any security or portability needs before ordering. Explore: <Link href="/brands/dell" className="text-royal hover:underline">Dell products</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP products</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo products</Link>, <Link href="/laptops/under-100000" className="text-royal hover:underline">under 100,000</Link>.
               </p>
               </div>
             </div>

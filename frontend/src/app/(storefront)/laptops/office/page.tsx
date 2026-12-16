@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Office & Work Laptops in Pakistan",
-  description: "Shop reliable office laptops in Pakistan. Find the best laptops for everyday work, multitasking, and productivity from top brands.",
+  description: "Browse office laptop listings in Pakistan. Compare individual configurations for documents, meetings and your everyday work.",
 };
 
 const loadListing = cache((page: number) => getProductsByCollectionSlug("office", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function OfficeLaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Office Laptops in Pakistan",
-    description: "Shop reliable office laptops in Pakistan. Find the best laptops for everyday work, multitasking, and productivity from top brands.",
+    description: "Browse office laptop listings in Pakistan. Compare individual configurations for documents, meetings and your everyday work.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

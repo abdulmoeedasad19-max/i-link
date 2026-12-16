@@ -14,15 +14,18 @@ export default function ProductDetailTabs({
   description,
   reviews,
   reviewCount,
+  preserveOwnerReview = false,
 }: {
   description: ReactNode;
   reviews: ReactNode;
   reviewCount: number;
+  preserveOwnerReview?: boolean;
 }) {
   const [active, setActive] = useState<"description" | "reviews">("description");
 
   return (
     <div className="mt-16">
+      {!preserveOwnerReview && <h2 id="product-details-heading" className="sr-only">Product details</h2>}
       <div role="tablist" aria-label="Product details" className="flex gap-8 border-b border-light-gray">
         <button
           type="button"

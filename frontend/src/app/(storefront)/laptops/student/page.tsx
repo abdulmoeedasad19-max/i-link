@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Best Student Laptops in Pakistan",
-  description: "Shop affordable and reliable laptops for students in Pakistan. Perfect for university, school, and online classes. Find deals on HP, Dell, and Lenovo.",
+  description: "Browse student laptop listings in Pakistan. Compare individual configurations with your school, university or online learning requirements.",
 };
 
 const loadListing = cache((page: number) => getProductsByCollectionSlug("student", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function StudentLaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Student Laptops in Pakistan",
-    description: "Shop affordable and reliable laptops for students in Pakistan.",
+    description: "Browse student laptop listings in Pakistan. Compare individual configurations with your school, university or online learning requirements.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

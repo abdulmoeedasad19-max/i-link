@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Laptops Under PKR 100,000 in Pakistan",
-  description: "Find high-quality laptops under 100,000 in Pakistan. Browse our dynamically updated inventory of excellent mid-tier active laptops.",
+  description: "Browse laptop listings priced at or below PKR 100,000 in Pakistan. Compare individual configurations, condition and availability.",
 };
 
 const loadListing = cache((page: number) => getLaptopsByMaxPrice(100000, page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function LaptopsUnder100kPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laptops Under PKR 100,000 in Pakistan",
-    description: "Find high-quality laptops under 100,000 in Pakistan. Browse our dynamically updated inventory of excellent mid-tier active laptops.",
+    description: "Browse laptop listings priced at or below PKR 100,000 in Pakistan. Compare individual configurations, condition and availability.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

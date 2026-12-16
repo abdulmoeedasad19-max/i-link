@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Business Laptops in Pakistan | Professional & Enterprise",
-  description: "Shop premium business laptops in Pakistan. Find secure and durable laptops like Lenovo ThinkPad, HP EliteBook, and Dell Latitude for professionals.",
+  description: "Explore business laptops in Pakistan. Compare each model's configuration, security features and connectivity for your work.",
 };
 
 const loadListing = cache((page: number) => getProductsByCollectionSlug("business", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function BusinessLaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Business Laptops in Pakistan",
-    description: "Shop premium business laptops in Pakistan. Find secure and durable laptops like Lenovo ThinkPad, HP EliteBook, and Dell Latitude for professionals.",
+    description: "Explore business laptops in Pakistan. Compare each model's configuration, security features and connectivity for your work.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

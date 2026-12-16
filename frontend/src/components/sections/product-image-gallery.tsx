@@ -16,10 +16,12 @@ export default function ProductImageGallery({
   images,
   productName,
   inStock,
+  preserveOwnerReview = false,
 }: {
   images: GalleryImage[];
   productName: string;
   inStock: boolean;
+  preserveOwnerReview?: boolean;
 }) {
   const [selected, setSelected] = useState(0);
   const active = images[selected] ?? images[0];
@@ -32,7 +34,7 @@ export default function ProductImageGallery({
       <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-light-gray bg-soft-gray">
         <Image
           src={active.url}
-          alt={active.altText || (selected === 0 ? productName : `${productName} - View ${selected + 1}`)}
+          alt={preserveOwnerReview ? (active.altText || (selected === 0 ? productName : `${productName} - View ${selected + 1}`)) : (active.altText?.trim() || productName)}
           fill
           priority
           quality={85}
@@ -53,13 +55,13 @@ export default function ProductImageGallery({
               key={`${img.url}-${index}`}
               type="button"
               onClick={() => setSelected(index)}
-              aria-label={`Show product image ${index + 1} of ${images.length}`}
+              aria-label={preserveOwnerReview ? `Show product image ${index + 1} of ${images.length}` : `Show image ${index + 1} of ${images.length} for ${productName}`}
               aria-current={selected === index}
               className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-colors ${
                 selected === index ? "border-royal" : "border-light-gray hover:border-royal/40"
               }`}
             >
-              <Image src={img.url} alt={img.altText || (index === 0 ? productName : `${productName} - View ${index + 1}`)} fill sizes="80px" className="object-cover" />
+              <Image src={img.url} alt={preserveOwnerReview ? (img.altText || (index === 0 ? productName : `${productName} - View ${index + 1}`)) : ""} fill sizes="80px" className="object-cover" />
             </button>
           ))}
         </div>

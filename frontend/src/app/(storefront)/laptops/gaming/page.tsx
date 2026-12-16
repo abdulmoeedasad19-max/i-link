@@ -16,8 +16,8 @@ import { safeJsonLd } from "@/lib/utils";
 const PAGE_SIZE = 24;
 
 const baseMetadata = {
-  title: "Gaming Laptops in Pakistan | Dedicated GPU & High Performance",
-  description: "Shop premium gaming laptops in Pakistan. Curated for gamers and creators, featuring dedicated NVIDIA/AMD graphics, high refresh rates, and top-tier processors.",
+  title: "Gaming Laptops in Pakistan",
+  description: "Explore gaming laptop listings in Pakistan. Compare each model's graphics, processor and display with your game or software requirements.",
 };
 
 const loadListing = cache((page: number) => getProductsByCollectionSlug("gaming", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function GamingLaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Gaming Laptops in Pakistan",
-    description: "Shop premium gaming laptops in Pakistan. Curated for gamers and creators, featuring dedicated NVIDIA/AMD graphics, high refresh rates, and top-tier processors.",
+    description: "Explore gaming laptop listings in Pakistan. Compare each model's graphics, processor and display with your game or software requirements.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

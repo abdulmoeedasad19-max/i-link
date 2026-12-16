@@ -15,6 +15,7 @@ import { requirePublicProduct } from "@/lib/product-route";
 import { getProductRatingSummary } from "@/lib/reviews";
 import { siteConfig } from "@/lib/site-config";
 import { productMetadataCopy } from "@/lib/metadata-copy";
+import { isOwnerReviewProduct, productMetadataDescription } from "@/lib/product-description-text";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -30,7 +31,7 @@ export async function generateMetadata({
   const product = await requirePublicProduct(slug);
 
   const canonicalPath = `/product/${product.slug}`;
-  const { title, description } = productMetadataCopy(product);
+  const { title, description } = productMetadataCopy({ ...product, description: productMetadataDescription(product.slug, product.description || "") });
 
   return {
     title,
@@ -63,6 +64,7 @@ export default async function ProductPage({
   const product = await requirePublicProduct(slug);
 
   const inStock = product.stock > 0;
+  const preserveOwnerReview = isOwnerReviewProduct(product.slug);
   const ratingSummary = await getProductRatingSummary(product.slug);
 
   const canonicalUrl = `${siteConfig.url}/product/${product.slug}`;
@@ -167,7 +169,7 @@ export default async function ProductPage({
         </nav>
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <ProductImageGallery images={galleryImages} productName={product.name} inStock={inStock} />
+          <ProductImageGallery images={galleryImages} productName={product.name} inStock={inStock} preserveOwnerReview={preserveOwnerReview} />
 
           <div>
             <Badge variant="royal">{product.category}</Badge>
@@ -209,7 +211,7 @@ export default async function ProductPage({
             {product.shortDescription && (
               <div className="mt-6 rounded-xl border border-light-gray bg-soft-gray p-4">
                 <h2 className="text-sm font-bold uppercase tracking-wide text-navy">
-                  Key Specifications
+                  {preserveOwnerReview ? "Key Specifications" : "Key details"}
                 </h2>
                 {/* whitespace-pre-line preserves the admin's own line
                     breaks while still wrapping long lines normally — the
@@ -252,6 +254,7 @@ export default async function ProductPage({
         </div>
 
         <ProductDetailTabs
+          preserveOwnerReview={preserveOwnerReview}
           description={
           <div 
             className="max-w-3xl leading-relaxed text-slate [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:text-navy [&>h3]:mt-6 [&>h3]:mb-2 [&>p]:mb-4 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>li]:mb-1"

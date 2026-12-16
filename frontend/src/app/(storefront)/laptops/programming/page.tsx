@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Programming & Coding Laptops in Pakistan",
-  description: "Shop premium programming laptops in Pakistan. Specially curated for developers and coding, featuring high-performance processors and robust multitasking capabilities.",
+  description: "Explore programming laptops in Pakistan. Compare each model's processor, memory and storage with your development tools and workloads.",
 };
 
 const loadListing = cache((page: number) => getProductsByCollectionSlug("programming", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function ProgrammingLaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Programming & Coding Laptops in Pakistan",
-    description: "Shop premium programming laptops in Pakistan. Specially curated for developers and coding, featuring high-performance processors and robust multitasking capabilities.",
+    description: "Explore programming laptops in Pakistan. Compare each model's processor, memory and storage with your development tools and workloads.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {

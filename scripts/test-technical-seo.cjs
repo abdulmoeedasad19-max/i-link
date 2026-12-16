@@ -19,6 +19,7 @@ function fixture(staging) {
     '@/lib/site-config': { siteConfig: { url: base } },
     '@/lib/site-environment': { isStaging: staging },
     './src/lib/site-environment': { isStaging: staging },
+    '@/lib/product-description-text': { productMetadataDescription: (_slug, value) => value, isOwnerReviewProduct: () => false },
     '@/lib/product-route': { requirePublicProduct: async slug => ({ slug, name: 'Example', description: 'Example product', image: '/example.jpg' }) },
     '@/lib/category-route': { requirePublicCategory: async () => ({ name: 'Example category', description: 'Example category description' }) },
     '@/lib/products-repository': {

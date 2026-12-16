@@ -17,7 +17,7 @@ const PAGE_SIZE = 24;
 
 const baseMetadata = {
   title: "Laptops in Pakistan | Buy Laptops Online",
-  description: "Shop the best laptops in Pakistan at i.Link Systems. Find HP, Dell, and Lenovo laptops for students, business, office, and professionals at great prices.",
+  description: "Browse laptop listings in Pakistan by brand, budget and use. Compare individual configurations for work, study or everyday needs.",
 };
 
 const loadListing = cache((page: number) => getProductsByCategory("laptops", page, PAGE_SIZE));
@@ -48,7 +48,7 @@ export default async function LaptopsPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Laptops in Pakistan",
-    description: "Shop the best laptops in Pakistan at i.Link Systems. Find HP, Dell, and Lenovo laptops for students, business, office, and professionals at great prices.",
+    description: "Browse laptop listings in Pakistan by brand, budget and use. Compare individual configurations for work, study or everyday needs.",
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {
@@ -249,7 +249,7 @@ export default async function LaptopsPage({
                 <li><strong>Condition and build:</strong> Ask about the individual laptop and its applicable warranty.</li>
               </ul>
               <p className="mt-4">
-                Use the budget links above to browse by maximum price. Check the listed configuration and availability for each laptop.
+                Use the budget links above to browse by maximum price. Check the listed configuration and availability for each laptop. For pre-owned options, read our <Link href="/blog/how-to-check-used-laptop" className="text-royal hover:underline">guide to checking a used laptop</Link>.
               </p>
             </div>
           </section>
