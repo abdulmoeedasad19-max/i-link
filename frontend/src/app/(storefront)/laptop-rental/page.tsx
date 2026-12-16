@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     question: "How do I request a laptop rental quotation?",
-    answer: "Simply send us a message on WhatsApp detailing your required quantity, rental dates, location, and technical specifications. Our team will review your requirement and share available options along with a custom quotation."
+    answer: "Send us your required quantity, rental dates, location and technical specifications on WhatsApp. Mention any required software, operating system or accessories so the team can discuss suitable options and a quotation."
   }
 ];
 

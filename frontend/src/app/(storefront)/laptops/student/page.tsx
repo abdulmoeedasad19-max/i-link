@@ -143,7 +143,7 @@ export default async function StudentLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Choosing the Right Student Laptop</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Compare course software requirements with each listed laptop. Consider your budget, screen size and portability.
+                Compare course software requirements with each listed laptop, including the operating system required by your institution. Consider your budget, screen size and portability.
               </p>
               <p className="mt-4">
                 Explore products by brand and check the individual listing for its configuration and availability. Explore: <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>.

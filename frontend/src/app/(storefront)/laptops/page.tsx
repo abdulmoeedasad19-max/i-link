@@ -244,13 +244,14 @@ export default async function LaptopsPage({
               </p>
               <ul className="mt-4 space-y-2">
                 <li><strong>Processor:</strong> Compare the model and requirements of your software.</li>
-                <li><strong>Memory and storage:</strong> Check the amounts and type listed for each product.</li>
+                <li><strong>Memory and storage:</strong> RAM supports the programs you run at the same time; storage holds your files and applications. Compare both with your software requirements and the capacity listed for each laptop.</li>
                 <li><strong>Display and graphics:</strong> Confirm the features required for your work or games.</li>
                 <li><strong>Condition and build:</strong> Ask about the individual laptop and its applicable warranty.</li>
               </ul>
               <p className="mt-4">
                 Use the budget links above to browse by maximum price. Check the listed configuration and availability for each laptop. For pre-owned options, read our <Link href="/blog/how-to-check-used-laptop" className="text-royal hover:underline">guide to checking a used laptop</Link>.
               </p>
+              <p className="mt-4">For a temporary requirement, explore <Link href="/laptop-rental" className="text-royal hover:underline">laptop rental</Link> and request a quotation for your dates and specifications.</p>
             </div>
           </section>
 
@@ -272,7 +273,7 @@ export default async function LaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">For Developers & Creatives</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                For development or creative work, check your software requirements and the listed processor, memory, storage and graphics.
+                For development or creative work, check your software requirements and the listed processor, memory, storage and graphics. If you use virtual machines or emulators, include their requirements when comparing memory and storage.
               </p>
               </div>
             </div>

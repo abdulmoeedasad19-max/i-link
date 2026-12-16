@@ -151,7 +151,7 @@ export default async function ProgrammingLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Choosing a Laptop for Programming</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Web development, virtual machines and large builds have different requirements. Compare the software documentation with each laptop configuration.
+                Web development, virtual machines and large builds have different requirements. Compare the software documentation with each laptop configuration, and check that your required operating system and development tools are compatible before purchasing.
               </p>
             </div>
           </section>

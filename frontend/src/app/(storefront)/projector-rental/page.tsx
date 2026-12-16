@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     question: "What information should I provide when requesting a projector rental?",
-    answer: "To get an accurate quote, please provide the required quantity, rental dates, location, venue size, room lighting conditions, and any specific technical requirements."
+    answer: "For a quotation, provide the quantity, dates, location, venue size, room lighting and technical requirements. Mention the device you plan to connect and its available output ports so the team can discuss compatible connections."
   },
   {
     question: "Do you offer projector rental for longer durations?",
@@ -202,6 +202,7 @@ export default function ProjectorRentalPage() {
                 "Room lighting",
                 "Required image size",
                 "Resolution requirements",
+                "Source device and connection ports",
                 "Brightness requirements",
                 "Rental duration",
                 "Number of units required",
