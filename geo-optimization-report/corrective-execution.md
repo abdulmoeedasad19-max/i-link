@@ -65,3 +65,19 @@ Owner follow-up: verify the 55 existing product facts; confirm rates or discount
 ### Corrective release observation
 
 Application commit `81fd5d6` was pushed to `origin/main`; `git ls-remote` returned `81fd5d6c1829434f7564a289fd606297131d3789`. Immediately after the push, `/`, `/laptops` and `/laptop-rental` returned 200 with self-canonicals and parseable JSON-LD, but the homepage still showed the previous customer-count heading, the laptop hub lacked the new comparison, and rental still showed the old indicative price. The corrective release is therefore pending or cached; its content is not yet verified live and exact deployed revision is unknown. Recheck those three pages and the hosting deployment log. Checkpoint classifications for local improvements remain provisional until the public content is observed.
+
+### Final production content verification — 16 December 2026, approximately 21:03 PKT
+
+This observation supersedes the immediately preceding pending-content observation. Ordinary HTTPS GETs returned **200** for `https://ilink.com.pk/`, `https://ilink.com.pk/laptops` and `https://ilink.com.pk/laptop-rental`; each returned its own non-www canonical and parseable JSON-LD. No application changes or full audit were performed in this verification.
+
+| Page | Observed server-rendered production content |
+|---|---|
+| `/` | The previous “250,000+ Customers” heading and the six previously rendered named testimonial claims were absent. The business overview describes new, used and refurbished laptop sales, two Islamabad shops and conditional delivery charges; the rental overview identifies Islamabad as the primary market, conditional arrangements elsewhere, one-day minimum and arrangement-dependent deposits. |
+| `/laptops` | The new/used/refurbished comparison and general warranty terms were present in a captioned table. Its [Microsoft Windows 11 requirements link](https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements) returned 200 and resolves to Microsoft's relevant requirements article. |
+| `/laptop-rental` | The former PKR 1,000–2,500 range and discounted-rental-rate claim were absent from the rendered page. The tailored-quotation guidance was present. The price and bulk-quantity FAQ schema answers also give quotation-based guidance, without the former range or discount assertion. |
+
+All three pages emitted the same Organization/ComputerStore identifier `https://ilink.com.pk/#business` and a description of laptop sales and laptop/projector rental primarily in Islamabad. The description is consistent with the sampled visible homepage and rental overview. Five rental FAQ answers (pricing, bulk quantities, cities, minimum duration and deposits), and three homepage FAQ answers (products, delivery and support), matched text present in the server-rendered HTML. This verifies the sampled text and JSON parsing, not rich-result eligibility, all sitewide facts, visual layout or actual crawler access.
+
+The public content confirms the intended corrective changes are live. It does **not** establish the exact deployed revision: no authorized hosting deployment log or build identifier was available through the connected tools. Before the documentation commit, `origin/main` resolved to `d2d47f23f5eca95fcc5d7253e7c12ba72b017b9d`, a descendant of `81fd5d6`; remote branch state is not hosting deployment proof.
+
+The 25-checkpoint assessment remains **9 PASS, 8 PARTIAL, 0 FAIL and 8 NOT VERIFIED**. Production evidence confirms the previously provisional on-site changes, but does not resolve the product-specific, broader factual-consistency, entity or external-monitoring limitations supporting the remaining partials. All AI-platform testing dependencies and NOT VERIFIED statuses remain unchanged.
