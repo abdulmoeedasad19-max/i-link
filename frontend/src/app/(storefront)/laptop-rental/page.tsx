@@ -48,7 +48,7 @@ const benefits = [
   "Short-term and extended rental options",
   "Ideal for corporate events and business activities",
   "Customized quotations for bulk requirements",
-  "Islamabad-based service with support for requirements across Pakistan",
+  "Islamabad-focused service; other locations by arrangement",
 ];
 
 const faqs = [
@@ -74,7 +74,15 @@ const faqs = [
   },
   {
     question: "Which cities do you serve?",
-    answer: "Based in Islamabad, i.Link provides laptop rental services with support for customers and requirements across Pakistan. Please discuss your specific location and event needs with our team."
+    answer: "Our primary laptop rental market is Islamabad. We also consider requirements elsewhere in Pakistan depending on the customer's needs and arrangements. Contact us to discuss your location."
+  },
+  {
+    question: "What is the minimum laptop rental period?",
+    answer: "The minimum rental period is one day. Contact us with your dates and requirements for a quotation."
+  },
+  {
+    question: "Is a security deposit required for laptop rental?",
+    answer: "Security deposit requirements depend on the rental arrangement. Please confirm the terms when requesting your quotation."
   },
   {
     question: "How do I request a laptop rental quotation?",

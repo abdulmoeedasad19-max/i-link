@@ -252,6 +252,7 @@ export default async function LaptopsPage({
                 Use the budget links above to browse by maximum price. Check the listed configuration and availability for each laptop. For pre-owned options, read our <Link href="/blog/how-to-check-used-laptop" className="text-royal hover:underline">guide to checking a used laptop</Link>.
               </p>
               <p className="mt-4">For a temporary requirement, explore <Link href="/laptop-rental" className="text-royal hover:underline">laptop rental</Link> and request a quotation for your dates and specifications.</p>
+              <p className="mt-4">i.Link tests every laptop before sale and delivers laptops across Pakistan. Delivery charges depend on the order and delivery requirements; confirm the details before ordering.</p>
             </div>
           </section>
 
@@ -290,7 +291,11 @@ export default async function LaptopsPage({
               </div>
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Does i.Link Systems provide a warranty?</h3>
-                <p className="mt-2 text-sm text-slate">Warranty coverage varies by product, whether new, used or refurbished. Contact i.Link to confirm the applicable terms for a specific laptop.</p>
+                <p className="mt-2 text-sm text-slate">New laptops carry the applicable manufacturer or company warranty. Used and refurbished laptops have a seven-day checking warranty. Contact i.Link to confirm the terms for a specific laptop; repair, replacement or refund applies as appropriate.</p>
+              </div>
+              <div className="border border-light-gray rounded-xl p-5">
+                <h3 className="font-bold text-navy">Can I get help after buying a laptop?</h3>
+                <p className="mt-2 text-sm text-slate">i.Link provides technical support and repair services. Minor after-sales problems are resolved without an additional charge; major repairs may incur charges. Contact the team to discuss the issue.</p>
               </div>
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Can I upgrade the RAM or Storage later?</h3>

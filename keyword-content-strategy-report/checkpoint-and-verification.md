@@ -52,3 +52,34 @@ At approximately 19:44 PKT, the five modified public pages returned HTTP 200 and
 Two previously PARTIAL checkpoints now meet their scoped requirements: **#14 PASS**, the existing laptop pillar and its improvement are live; **#21 PASS**, practical workload, software and connection guidance is live on the affected pages. The remaining 13 PARTIAL statuses and prior seven PASS statuses remain unchanged. Final total: **9 PASS, 13 PARTIAL, 0 FAIL, 0 NOT VERIFIED, 0 NOT APPLICABLE**. A PASS for these checkpoints does not certify product facts or browser interactions.
 
 Browser and native computer-use hosts were unavailable. Mobile layout, keyboard/navigation interaction, authenticated checkout, and actual quotation/rental enquiry paths remain unverified; no order or enquiry was submitted. The consolidated outstanding actions and provisional closure recommendation are in `final-owner-actions.md`.
+
+## Owner evidence reassessment — 16 December 2026
+
+This table supersedes earlier status counts. Owner confirmations and their limits are recorded in `owner-evidence-integration.md`. PASS does not claim measured market volume, causal performance improvement or verified individual physical product facts. New application copy has been built and locally verified; production evidence is recorded separately after release.
+
+| # | Requirement | Final | Evidence / remaining limitation |
+|---|---|---|---|
+| 1 | Primary audience identified | PASS | Owner confirmed customer segments; proportions are unmeasured. |
+| 2 | Target geographical market identified | PASS | Owner confirmed Pakistan delivery and conditional rental coverage centered on Islamabad. |
+| 3 | Competitor keyword research completed | PARTIAL | Existing examples retained; representative local SERP and one rental competitor page remain limited. |
+| 4 | Search demand analyzed | PASS | Historical property-specific queries and qualitative signals analyzed; market volume not measured and newer workbook unavailable. |
+| 5 | Keyword difficulty evaluated | PARTIAL | Existing qualitative assessment is limited for specific themes; no numerical tool score is claimed or required for a reasoned qualitative assessment. |
+| 6 | Commercial keywords identified | PASS | Existing use-case, comparison and budget themes. |
+| 7 | Transactional keywords identified | PASS | Model-specific and rental enquiries mapped. |
+| 8 | Informational keywords identified | PASS | Buyer and rental questions documented. |
+| 9 | Navigational keywords identified | PASS | Own brand navigation distinguished. |
+| 10 | Question-based keywords identified | PASS | Relevant customer questions identified. |
+| 11 | Keyword-to-page mapping completed | PASS | All 69 paths mapped; 56 product pages observed and non-www host corrected. Physical conditions remain separate verification items. |
+| 12 | Content gaps identified | PASS | Page-family and product-claim gaps documented and prioritized; unresolved claims do not mean the gaps were not identified. |
+| 13 | Topic clusters created where appropriate | PASS | Existing laptop pillar links to use-case, budget and rental routes; specialized pages link to related options. |
+| 14 | Pillar pages created where appropriate | PASS | Existing laptop hub serves as a useful live pillar. |
+| 15 | Supporting content strategy developed | PASS | Prioritized strategy preserved and updated with owner-confirmed offers. |
+| 16 | Content publishing calendar prepared | PASS | Existing 90-day calendar retained and updated to prioritize evergreen content. |
+| 17 | Seasonal search opportunities identified | PASS | Calendar opportunities identified as hypotheses; owner reports consistent business demand, not measured search seasonality. |
+| 18 | Existing content improvement plan prepared | PARTIAL | 69 paths have actions, but unresolved individual product facts prevent complete tailored improvements. |
+| 19 | Thin and low-value content resolved | PARTIAL | Useful guidance added; 22 product descriptions retain unverified extra claims. |
+| 20 | Content accuracy verified | PARTIAL | Business-level terms owner-confirmed; product-specific details and prior rental pricing need verification. |
+| 21 | Original insights and practical examples included | PASS | Existing workload and connection guidance. |
+| 22 | User-first content | PARTIAL | New text is user-focused; outstanding product claims and interactive checks prevent a complete scoped conclusion. |
+
+**Final: 16 PASS, 6 PARTIAL, 0 FAIL, 0 NOT VERIFIED, 0 NOT APPLICABLE.** Seven checkpoints moved from the accepted 9 PASS / 13 PARTIAL baseline: 1, 2, 4, 11, 12, 13 and 17. The category remains provisionally closed, not fully closed. The 69-test suite, TypeScript, targeted ESLint and database-backed production build passed. Three local server-rendered pages returned 200; rental minimum and deposit answers appeared in visible text and FAQ JSON-LD. Browser host and native pipe were unavailable; mobile and interactive verification remain outstanding.

@@ -57,7 +57,15 @@ const faqs = [
   },
   {
     question: "Do you provide projectors on rent in Islamabad?",
-    answer: "Yes, i.Link is based in Islamabad and we provide projector rental services. You can contact us with your requirement for a custom quote."
+    answer: "Yes. Islamabad is our primary projector rental market. We also consider requirements elsewhere in Pakistan depending on the customer's needs and arrangements. Contact us to discuss your location."
+  },
+  {
+    question: "What is the minimum projector rental period?",
+    answer: "The minimum rental period is one day. Contact us with your dates and requirements for a quotation."
+  },
+  {
+    question: "Is a security deposit required for projector rental?",
+    answer: "Security deposit requirements depend on the rental arrangement. Please confirm the terms when requesting your quotation."
   },
   {
     question: "Can I rent a projector for a meeting?",
