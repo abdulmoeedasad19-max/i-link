@@ -57,7 +57,7 @@ export default function ProductCard({
           )}
         </div>
 
-        <div className="p-4 sm:p-5 flex flex-col flex-grow">
+        <div className={`p-4 sm:p-5 flex flex-col flex-grow${isRentalPreview ? " pb-0 sm:pb-0" : ""}`}>
           <Badge variant="royal" className="text-[10px] w-fit">
             {product.category}
           </Badge>
@@ -66,8 +66,8 @@ export default function ProductCard({
           </h3>
           <p className="mt-1 text-xs font-medium text-slate">{product.brand}</p>
           
-          <div className="mt-auto pt-3">
-            {!isRentalPreview ? (
+          {!isRentalPreview && (
+            <div className="mt-auto pt-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="flex items-baseline gap-1.5">
                   <span className="text-base font-bold text-navy">{formatPrice(product.price)}</span>
@@ -83,20 +83,22 @@ export default function ProductCard({
                   <span className="text-xs font-semibold text-slate">Unavailable</span>
                 )}
               </div>
-            ) : (
-              // On click, stop propagation so it doesn't trigger the outer link if somehow it got nested, though we prevented nesting.
-              <Link 
-                href={whatsappUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center rounded-lg bg-royal py-2.5 text-sm font-semibold text-white transition-colors hover:bg-royal/90"
-              >
-                Request Rental Quote
-              </Link>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </CardLinkWrapper>
+      {isRentalPreview && (
+        <div className="mt-auto px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+          <Link
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center rounded-lg bg-royal py-2.5 text-sm font-semibold text-white transition-colors hover:bg-royal/90"
+          >
+            Request Rental Quote
+          </Link>
+        </div>
+      )}
     </CardLinkWrapper>
   );
 }

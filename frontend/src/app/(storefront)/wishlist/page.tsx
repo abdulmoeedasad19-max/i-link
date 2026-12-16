@@ -70,6 +70,7 @@ export default function WishlistPage() {
     <div className="py-16 sm:py-20">
       <Container>
         <SectionHeading
+          as="h1"
           eyebrow="Saved Items"
           title="Your Wishlist"
           description={`${products.length} product${products.length === 1 ? "" : "s"} saved.`}
@@ -77,6 +78,7 @@ export default function WishlistPage() {
           className="mx-0 text-left"
         />
 
+        <h2 className="sr-only">Saved products</h2>
         <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
           {products.map((product) => (
             <div key={product.id} className="flex flex-col gap-3">

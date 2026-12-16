@@ -35,6 +35,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
     <div className="py-16 sm:py-20">
       <Container>
         <SectionHeading
+          as="h1"
           eyebrow="Search"
           title="Search Results"
           description={
@@ -74,26 +75,29 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-royal/10 text-royal">
               <SearchIcon className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-navy">
+            <h2 className="mt-4 text-lg font-bold text-navy">
               Search for products, brands, or categories
-            </h3>
+            </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate">
               Try a product name, a brand like &quot;Dell&quot; or &quot;ASUS&quot;, or a category
               like &quot;gaming&quot; or &quot;CCTV&quot;.
             </p>
           </div>
         ) : results.length > 0 ? (
-          <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
-            {results.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <>
+            <h2 className="sr-only">Product results</h2>
+            <div className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+              {results.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+          </>
         ) : (
           <div className="mx-auto mt-12 flex max-w-md flex-col items-center rounded-2xl border border-light-gray bg-soft-gray px-6 py-16 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-royal/10 text-royal">
               <SearchX className="h-7 w-7" aria-hidden="true" />
             </span>
-            <h3 className="mt-4 text-lg font-bold text-navy">No products found</h3>
+            <h2 className="mt-4 text-lg font-bold text-navy">No products found</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate">
               We couldn&apos;t find anything matching &quot;{query}&quot;. Try a different search
               term.
