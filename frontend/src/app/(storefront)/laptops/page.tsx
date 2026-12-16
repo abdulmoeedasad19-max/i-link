@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { GraduationCap, Briefcase, Building2, PackageSearch, Code, Gamepad2 } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -105,8 +106,9 @@ export default async function LaptopsPage({
           <SectionHeading 
             as="h1" 
             title="Laptops in Pakistan" 
-            description="Based in Blue Area, Islamabad, i.Link Systems & Solutions offers laptops for students, office professionals, business users, and everyday computing needs across Pakistan. Our laptop range includes models from top brands such as HP, Dell, and Lenovo, with options organized by budget, brand, and use case. Browse the available configurations below to compare specifications, transparent prices, and current stock, or explore the relevant laptop categories to find the perfect machine for your specific needs." 
+            description="Browse laptops in Pakistan by use, brand or budget. Compare each listing and contact i.Link to confirm its condition, availability or applicable warranty."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
         </div>
 
         {/* Collections Navigation */}
@@ -119,7 +121,7 @@ export default async function LaptopsPage({
               </div>
               <div>
                 <h3 className="font-bold text-navy">Student Laptops</h3>
-                <p className="text-sm text-slate">Affordable & portable</p>
+                <p className="text-sm text-slate">Options for study</p>
               </div>
             </Link>
             
@@ -129,7 +131,7 @@ export default async function LaptopsPage({
               </div>
               <div>
                 <h3 className="font-bold text-navy">Business Laptops</h3>
-                <p className="text-sm text-slate">Premium security & durability</p>
+                <p className="text-sm text-slate">Compare professional features</p>
               </div>
             </Link>
 
@@ -139,7 +141,7 @@ export default async function LaptopsPage({
               </div>
               <div>
                 <h3 className="font-bold text-navy">Office Laptops</h3>
-                <p className="text-sm text-slate">Durable for daily work tasks</p>
+                <p className="text-sm text-slate">Options for daily work</p>
               </div>
             </Link>
 
@@ -149,7 +151,7 @@ export default async function LaptopsPage({
               </div>
               <div>
                 <h3 className="font-bold text-navy">Programming Laptops</h3>
-                <p className="text-sm text-slate">High RAM & performance</p>
+                <p className="text-sm text-slate">Check developer requirements</p>
               </div>
             </Link>
 
@@ -159,7 +161,7 @@ export default async function LaptopsPage({
               </div>
               <div>
                 <h3 className="font-bold text-navy">Gaming Laptops</h3>
-                <p className="text-sm text-slate">Dedicated GPUs & speed</p>
+                <p className="text-sm text-slate">Compare gaming requirements</p>
               </div>
             </Link>
           </div>
@@ -238,16 +240,16 @@ export default async function LaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Laptop Price in Pakistan</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                When searching for a laptop price in Pakistan, it&apos;s important to understand that costs vary significantly based on specifications and condition. Whether you are buying a brand new machine or a certified pre-owned unit, the final price depends on:
+                Laptop prices vary by model, configuration and condition. Review each listing and ask for any details needed before purchasing.
               </p>
               <ul className="mt-4 space-y-2">
-                <li><strong>Processor & Generation:</strong> Newer Intel Core i5 and i7 generations (or AMD Ryzen equivalents) command higher prices due to their enhanced speed and efficiency.</li>
-                <li><strong>RAM & Storage:</strong> Laptops with 16GB RAM and NVMe SSDs offer superior performance but increase the baseline cost compared to standard 8GB/HDD configurations.</li>
-                <li><strong>Display & Graphics:</strong> High-resolution IPS displays and dedicated GPUs (such as NVIDIA) add a premium to the laptop price in Pakistan, essential for creators and designers.</li>
-                <li><strong>Brand & Build Quality:</strong> Premium business lines like Lenovo ThinkPad, HP EliteBook, and Dell Latitude feature military-grade durability, which retains value longer than entry-level consumer plastics.</li>
+                <li><strong>Processor:</strong> Compare the model and requirements of your software.</li>
+                <li><strong>Memory and storage:</strong> Check the amounts and type listed for each product.</li>
+                <li><strong>Display and graphics:</strong> Confirm the features required for your work or games.</li>
+                <li><strong>Condition and build:</strong> Ask about the individual laptop and its applicable warranty.</li>
               </ul>
               <p className="mt-4">
-                At i.Link Systems, we offer transparent pricing. We stock a variety of budget-friendly laptops under PKR 100,000 for students and small businesses, scaling up to high-end enterprise machines for demanding professionals.
+                Use the budget links above to browse by maximum price. Check the listed configuration and availability for each laptop.
               </p>
             </div>
           </section>
@@ -258,20 +260,20 @@ export default async function LaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">For Students</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Students need portability, long battery life, and durability for carrying between classes. Look for at least an Intel Core i3 or i5, 8GB RAM, and a fast SSD. A 13 or 14-inch display is highly recommended for mobility.
-                </p>
+                For study, consider course software, screen size, weight and the individual battery condition.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">For Office & Business</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Office laptops must handle multitasking, video conferencing, and extensive typing. Business laptops (like Dell Latitudes or HP ProBooks) offer better keyboards and crucial security features like fingerprint readers.
-                </p>
+                For office work, compare the software requirements, ports, webcam and security features of each model.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">For Developers & Creatives</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Programmers need powerful CPUs (Core i7 or Ryzen 7) and ample RAM (16GB minimum) for running local environments and containers. Creatives should prioritize high-gamut color accuracy and potential dedicated graphics.
-                </p>
+                For development or creative work, check your software requirements and the listed processor, memory, storage and graphics.
+              </p>
               </div>
             </div>
           </section>
@@ -281,7 +283,9 @@ export default async function LaptopsPage({
             <div className="space-y-4">
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Which laptop brand is best for business use in Pakistan?</h3>
-                <p className="mt-2 text-sm text-slate">Lenovo (ThinkPad series), HP (EliteBook series), and Dell (Latitude series) are considered the industry standards for business use due to their enterprise-grade security, excellent keyboards, and durable build quality.</p>
+                <p className="mt-2 text-sm text-slate">
+                Compare individual business laptops for the features your work requires; availability and configurations vary.
+              </p>
               </div>
               <div className="border border-light-gray rounded-xl p-5">
                 <h3 className="font-bold text-navy">Does i.Link Systems provide a warranty?</h3>

@@ -432,3 +432,30 @@ export async function getLaptopsByMaxPrice(maxPrice: number, page = 1, pageSize 
     throw wrapError(`getLaptopsByMaxPrice(${maxPrice}) failed`, error);
   }
 }
+
+
+/** Complete, unpaginated active collection for future catalogue summaries.
+ * No persistent caching is applied here. Callers must not expose stock or
+ * price summaries until route and delivery-cache freshness is verified.
+ */
+export async function getCatalogueSummary(scope: { categorySlug?: string; brandSlug?: string; collectionSlug?: string; maxPrice?: number }) {
+  if (scope.maxPrice !== undefined && (!Number.isFinite(scope.maxPrice) || scope.maxPrice <= 0)) {
+    throw new Error("Invalid catalogue price ceiling.");
+  }
+  const { summarizeCatalogue } = await import("@/lib/catalogue-summary");
+  try {
+    const rows = await db.product.findMany({
+      where: {
+        status: "ACTIVE",
+        ...(scope.categorySlug ? { category: { slug: scope.categorySlug } } : {}),
+        ...(scope.brandSlug ? { brand: { slug: scope.brandSlug } } : {}),
+        ...(scope.collectionSlug ? { collections: { some: { collection: { slug: scope.collectionSlug } } } } : {}),
+        ...(scope.maxPrice !== undefined ? { price: { lte: scope.maxPrice } } : {}),
+      },
+      select: { status: true, stock: true, price: true, brand: { select: { name: true, slug: true } }, category: { select: { name: true, slug: true } } },
+    });
+    return summarizeCatalogue(rows.map((row) => ({ ...row, price: row.price.toNumber() })));
+  } catch (error) {
+    throw wrapError("getCatalogueSummary failed", error);
+  }
+}

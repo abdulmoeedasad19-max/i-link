@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function LaptopsUnder50kPage({
           <SectionHeading 
             as="h1" 
             title="Laptops Under PKR 50,000 in Pakistan" 
-            description="Explore our current inventory of laptops priced under PKR 50,000. These listings are dynamically generated from our active product catalog, offering excellent value for budget-conscious buyers." 
+            description="Browse active laptop listings priced at or below PKR 50,000. Check each product for its availability, configuration and condition."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/laptops" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
               All Laptops
@@ -148,25 +150,25 @@ export default async function LaptopsUnder50kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 50,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Finding a laptop under PKR 50,000 in Pakistan usually means exploring the refurbished or slightly older pre-owned market. At this price point, you are looking at practical, budget-friendly options designed for basic daily tasks rather than heavy computational workloads. These machines are often excellent choices for young <Link href="/laptops/student" className="text-royal hover:underline">students</Link> or small businesses needing simple data entry devices.
+                Compare the listed laptops with the tasks and software you intend to use. Explore: <Link href="/laptops/student" className="text-royal hover:underline">students</Link>.
               </p>
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-navy mb-4">Realistic Specifications in this Budget</h2>
+            <h2 className="text-2xl font-bold text-navy mb-4">What to Check Before Buying</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
               <div className="rounded-xl bg-soft-gray p-6">
-                <h3 className="font-bold text-navy mb-2">Performance Limitations</h3>
+                <h3 className="font-bold text-navy mb-2">Processor and Memory</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Laptops in this range typically feature older generation Intel Core i3 or i5 processors. You can generally expect 4GB to 8GB of RAM. While this is sufficient for web browsing, watching videos, and basic Microsoft Office work, heavy multitasking or modern gaming will be limited.
-                </p>
+                Check each product description for its processor and memory, and verify any details that are missing.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Storage & Upgrades</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Many options in this tier might come with traditional Hard Drives (HDDs) or smaller 128GB Solid State Drives (SSDs). We highly recommend prioritizing models with an SSD (even a smaller one) as it significantly improves the overall speed and responsiveness of the laptop.
-                </p>
+                Compare the storage type and capacity stated on the individual listing and ask about upgrade options if needed.
+              </p>
               </div>
             </div>
           </section>
@@ -175,7 +177,7 @@ export default async function LaptopsUnder50kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Considering a Higher Budget?</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                If your work requires running multiple applications smoothly or you need a machine that will last through four years of university, you may want to increase your budget slightly. Exploring our <Link href="/laptops/under-75000" className="text-royal hover:underline">laptops under 75,000</Link> or <Link href="/laptops/under-100000" className="text-royal hover:underline">laptops under 100,000</Link> will unlock significantly better processors, standard 8GB/16GB RAM configurations, and much faster storage.
+                Budget pages use maximum prices and overlap; a higher ceiling does not guarantee a particular specification or performance. Explore: <Link href="/laptops/under-75000" className="text-royal hover:underline">laptops under 75,000</Link>, <Link href="/laptops/under-100000" className="text-royal hover:underline">laptops under 100,000</Link>.
               </p>
             </div>
           </section>

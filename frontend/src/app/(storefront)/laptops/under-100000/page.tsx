@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function LaptopsUnder100kPage({
           <SectionHeading 
             as="h1" 
             title="Laptops Under PKR 100,000 in Pakistan" 
-            description="Explore our current inventory of laptops priced under PKR 100,000. These listings are dynamically generated from our active product catalog, offering strong performance for professionals and students." 
+            description="Browse active laptop listings priced at or below PKR 100,000. Check each product for configuration, condition and availability."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/laptops/under-75000" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
               Under 75,000
@@ -148,31 +150,31 @@ export default async function LaptopsUnder100kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 100,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                A budget of PKR 100,000 opens up a versatile tier of laptops in Pakistan. At this price point, you move past entry-level compromises and can find highly capable <Link href="/laptops/office" className="text-royal hover:underline">office laptops</Link> or premium refurbished <Link href="/laptops/business" className="text-royal hover:underline">business laptops</Link>. This range is widely considered the sweet spot for professional users, university students with heavier workloads, and developers who need reliable daily drivers.
+                Compare the laptop listings with the applications and workloads you have in mind. Explore: <Link href="/laptops/office" className="text-royal hover:underline">office laptops</Link>, <Link href="/laptops/business" className="text-royal hover:underline">business laptops</Link>.
               </p>
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-navy mb-4">Realistic Specifications in this Budget</h2>
+            <h2 className="text-2xl font-bold text-navy mb-4">What to Check Before Buying</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Processors (CPU)</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  In this budget, you will frequently encounter modern Intel Core i5 and i7 processors (8th generation and above), as well as capable AMD Ryzen 5 and 7 series chips. These processors easily handle intensive multitasking, large spreadsheets, and basic coding tasks without noticeable lag.
-                </p>
+                Review each listed processor and compare it with your software requirements.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">RAM & Storage</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  8GB of RAM is standard here, but it is very common to find models equipped with 16GB. For storage, fast NVMe Solid State Drives (SSDs) are the norm, usually ranging from 256GB to a much more comfortable 512GB, ensuring fast boot times and ample space for applications.
-                </p>
+                Check the memory and storage stated on the individual product page; configurations vary.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
-                <h3 className="font-bold text-navy mb-2">Build Quality</h3>
+                <h3 className="font-bold text-navy mb-2">Features and Condition</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  You can expect superior build materials. Many options under 100k include aluminum chassis, spill-resistant keyboards, and Full HD IPS displays. Premium lines from <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, and <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link> are prominent in this segment.
-                </p>
+                Consider the display, ports and build features of the individual model, and confirm any missing details. Explore: <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>.
+              </p>
               </div>
             </div>
           </section>
@@ -181,7 +183,7 @@ export default async function LaptopsUnder100kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Is this the Right Range for You?</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                If your primary use is basic web browsing or simple school assignments, you might save money by browsing our <Link href="/laptops/under-50000" className="text-royal hover:underline">laptops under 50,000</Link>. However, if you rely on your laptop for professional work, <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link>, or running moderately heavy software, investing up to PKR 100,000 ensures you get a machine that will remain fast and reliable for years to come.
+                The budget pages overlap because each uses a maximum price. A higher ceiling does not guarantee a particular specification or performance. Explore: <Link href="/laptops/under-50000" className="text-royal hover:underline">laptops under 50,000</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link>.
               </p>
             </div>
           </section>

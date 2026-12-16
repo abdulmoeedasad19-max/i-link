@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function BusinessLaptopsPage({
           <SectionHeading 
             as="h1" 
             title="Business Laptops in Pakistan" 
-            description="Designed for professionals, business laptops offer enhanced security, premium durability, and all-day battery life. Browse our collection of enterprise-grade machines from top brands." 
+            description="Explore business laptops for professional work. Compare individual listings with your software, security and connectivity needs."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/brands/hp" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
               HP Business Laptops
@@ -151,10 +153,10 @@ export default async function BusinessLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Choosing the Right Business Laptop</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                A true business laptop offers more than just basic computing power. Designed for professionals and enterprise environments, these machines prioritize data security, build quality, and keyboard ergonomics. If you spend your day multitasking across spreadsheets, specialized software, and video conferences, investing in a proper business laptop is essential for productivity.
+                Start with your work applications and compare the listed processor, memory, storage, screen and ports for each laptop.
               </p>
               <p className="mt-4">
-                Our business laptop collection includes industry standards like the <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook</Link>, and <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude</Link>. These models are built to handle rigorous travel and extended office hours while maintaining reliable performance.
+                Explore these brands and confirm the features and availability of the individual model. Explore: <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude</Link>.
               </p>
             </div>
           </section>
@@ -165,20 +167,20 @@ export default async function BusinessLaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Performance & Multitasking</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Modern business applications require smooth multitasking. We recommend at least an Intel Core i5 or Ryzen 5 processor paired with 16GB of RAM. A fast NVMe SSD ensures that your operating system and essential applications load instantly.
-                </p>
+                Compare memory, processor and storage against the requirements of your applications; performance depends on the configuration and workload.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Security & Reliability</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Enterprise-grade security features like TPM chips, fingerprint readers, and physical webcam shutters help protect sensitive company data. Furthermore, business laptops often feature durable chassis materials and spill-resistant keyboards.
-                </p>
+                Check whether the individual laptop has the security features your organisation requires.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Connectivity & Portability</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Whether presenting in a boardroom or working remotely, you need ample ports (HDMI, USB-C, Thunderbolt) and a high-quality webcam for video meetings. Excellent battery life is also vital for professionals constantly on the move.
-                </p>
+                Review ports and webcam details, and ask about the individual battery condition if portability matters. For multiple laptops, <Link href="/business/quotation" className="text-royal hover:underline">request a business quotation</Link>.
+              </p>
               </div>
             </div>
           </section>

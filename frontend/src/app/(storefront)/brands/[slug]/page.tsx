@@ -3,6 +3,7 @@ import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
 import { brandMetadataCopy } from "@/lib/metadata-copy";
+import { brandCollectionDescription, brandDisplayDescription } from "@/lib/catalogue-summary";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -82,7 +83,7 @@ export default async function BrandPage({
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: brand.seoTitle || brand.name,
-    description: brand.seoDescription || brand.description || `Shop ${brand.name} Laptops & Computers in Pakistan`,
+    description: brandCollectionDescription(brand),
     url: canonicalUrl,
     ...(products.length > 0 && {
       mainEntity: {
@@ -151,7 +152,7 @@ export default async function BrandPage({
               as="h1" 
               eyebrow="Brand" 
               title={brand.name} 
-              description={brand.description || `Shop ${brand.name} Laptops & Computers in Pakistan`} 
+              description={brandDisplayDescription(brand)}
             />
             {["hp", "dell", "lenovo"].includes(brand.slug.toLowerCase()) && (
               <div className="mt-4 flex flex-wrap gap-3">
@@ -170,7 +171,7 @@ export default async function BrandPage({
           <>
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl font-bold text-navy">{brand.name} Products</h2>
-              <span className="text-sm text-slate">{total} product{total === 1 ? "" : "s"}</span>
+              <span className="text-sm text-slate">{total} active listing{total === 1 ? "" : "s"}</span>
             </div>
             
             <div className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">

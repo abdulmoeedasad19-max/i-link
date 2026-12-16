@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function LaptopsUnder150kPage({
           <SectionHeading 
             as="h1" 
             title="Laptops Under PKR 150,000 in Pakistan" 
-            description="Explore our current inventory of laptops priced under PKR 150,000. These listings are dynamically generated from our active product catalog, featuring premium builds and higher specifications." 
+            description="Browse active laptop listings priced at or below PKR 150,000. Review each laptop’s configuration, condition and availability."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/laptops/under-100000" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
               Under 100,000
@@ -148,25 +150,25 @@ export default async function LaptopsUnder150kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">What to Expect Under 150,000 PKR</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                A budget of PKR 150,000 places you in the premium tier of our refurbished and enterprise laptop inventory. At this price, you move significantly beyond basic computing. This category is dedicated to high-performance machines designed for heavy <Link href="/laptops/business" className="text-royal hover:underline">business</Link> multitasking, complex <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link> workloads, and professionals who demand uncompromised reliability from their daily driver.
+                Compare individual laptops with the requirements of your work or study. Explore: <Link href="/laptops/business" className="text-royal hover:underline">business</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming</Link>.
               </p>
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl font-bold text-navy mb-4">Hardware Capabilities in this Tier</h2>
+            <h2 className="text-2xl font-bold text-navy mb-4">What to Check Before Buying</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
               <div className="rounded-xl bg-soft-gray p-6">
-                <h3 className="font-bold text-navy mb-2">Modern Processors & High RAM</h3>
+                <h3 className="font-bold text-navy mb-2">Processor and Memory</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Laptops under 150k typically feature newer 10th or 11th generation Intel Core i5 and i7 processors (or their AMD Ryzen equivalents). Crucially, 16GB of RAM is the standard expectation here, providing vast headroom for running local servers, virtual machines, and massive datasets simultaneously without slowdowns.
-                </p>
+                Check the listed processor and memory against the requirements of your software; configurations differ by product.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
-                <h3 className="font-bold text-navy mb-2">Premium Enterprise Lines</h3>
+                <h3 className="font-bold text-navy mb-2">Features and Condition</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Our inventory in this bracket is dominated by top-tier enterprise models like the <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude 7000 series</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook 800 series</Link>, and <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad T-Series</Link>. These models offer superior thermal management, exceptional keyboards, and advanced security features (like facial recognition and TPM chips) compared to models found in the <Link href="/laptops/under-100000" className="text-royal hover:underline">under 100,000</Link> range.
-                </p>
+                Compare the features of the individual laptop and confirm any security or portability needs before ordering. Explore: <Link href="/brands/dell" className="text-royal hover:underline">Dell Latitude 7000 series</Link>, <Link href="/brands/hp" className="text-royal hover:underline">HP EliteBook 800 series</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo ThinkPad T-Series</Link>, <Link href="/laptops/under-100000" className="text-royal hover:underline">under 100,000</Link>.
+              </p>
               </div>
             </div>
           </section>
@@ -175,7 +177,7 @@ export default async function LaptopsUnder150kPage({
             <h2 className="text-2xl font-bold text-navy mb-4">A Note on Dedicated Graphics</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                While these laptops offer incredible CPU processing power, it is important to note that most premium business laptops rely on powerful integrated graphics (like Intel Iris Xe) rather than dedicated GPUs. They easily handle 4K video playback and light photo editing, but if your work explicitly requires rendering 3D models or heavy machine learning tasks, you should specifically look for our <Link href="/laptops/gaming" className="text-royal hover:underline">gaming or workstation laptops</Link> which feature dedicated NVIDIA or AMD chips.
+                For graphics-intensive software, check its requirements and verify the graphics hardware of the specific product. Explore: <Link href="/laptops/gaming" className="text-royal hover:underline">gaming or workstation laptops</Link>.
               </p>
             </div>
           </section>

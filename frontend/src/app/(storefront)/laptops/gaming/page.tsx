@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function GamingLaptopsPage({
           <SectionHeading 
             as="h1" 
             title="Gaming Laptops in Pakistan" 
-            description="Designed for intensive gaming and creative workloads. This collection is curated exclusively for laptops with dedicated graphics cards (GPUs) and explicitly built for gaming performance." 
+            description="Explore gaming laptops and compare each configuration with the requirements of your games or creative software."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/laptops" className="rounded-full border border-light-gray bg-white px-4 py-2 text-sm font-medium text-navy transition-colors hover:border-royal hover:text-royal">
               All Laptops
@@ -148,10 +150,10 @@ export default async function GamingLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Understanding Gaming Laptops</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                A true gaming laptop differs significantly from a standard office or student machine. Designed to handle intensive real-time rendering, gaming laptops prioritize thermal management, high refresh rates, and most importantly, a dedicated Graphics Processing Unit (GPU). Whether you are exploring massive open worlds, engaging in competitive esports, or rendering 3D video projects, these laptops provide desktop-class performance in a portable chassis.
+                Compare the listed processor, graphics hardware and memory with the requirements of your games. Performance varies by model, settings and workload.
               </p>
               <p className="mt-4">
-                At i.Link Systems, our gaming inventory fluctuates based on market availability. While our core focus often lies in premium business machines, we periodically stock capable gaming units when available.
+                Check the individual product page for the configuration and availability of a laptop you are considering. You can also explore <Link href="/shop/gaming-pcs" className="text-royal hover:underline">gaming PCs</Link>.
               </p>
             </div>
           </section>
@@ -162,20 +164,20 @@ export default async function GamingLaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">The Dedicated GPU</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Unlike integrated graphics (which share memory with the CPU), a dedicated GPU (like an NVIDIA GeForce RTX or GTX series) has its own memory (VRAM). This is the single most important component in determining frame rates and graphic fidelity in modern titles.
-                </p>
+                For demanding games, check the graphics requirements and the actual graphics hardware listed for the individual laptop.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Display Refresh Rate</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  A high refresh rate display (120Hz, 144Hz, or higher) allows the screen to update faster than a standard 60Hz monitor. This results in incredibly smooth motion, which is crucial for fast-paced shooters and competitive multiplayer games.
-                </p>
+                If refresh rate matters to you, check the display specifications on the individual model.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Thermals & Power</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Gaming generates immense heat. Because of the robust cooling systems (larger fans and heat pipes) required to prevent thermal throttling, gaming laptops are naturally heavier and thicker than ordinary <Link href="/laptops/student" className="text-royal hover:underline">student laptops</Link>. Battery life is also generally shorter when under load.
-                </p>
+                Consider cooling, size, weight and battery condition for the particular laptop; ask i.Link for any missing details. Explore: <Link href="/laptops/student" className="text-royal hover:underline">student laptops</Link>.
+              </p>
               </div>
             </div>
           </section>
@@ -184,7 +186,7 @@ export default async function GamingLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Alternative Uses</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                The immense processing power of a gaming laptop isn&apos;t just for entertainment. These machines overlap heavily with the requirements for high-end <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>, especially for developers working on Machine Learning (CUDA) or heavy video editing. If your workflow requires intense graphical computation, a gaming-class machine is often the most cost-effective solution.
+                Creative and development tools can have different graphics requirements. Check the relevant software documentation and product details. Explore: <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
               </p>
             </div>
           </section>

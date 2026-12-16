@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function OfficeLaptopsPage({
           <SectionHeading 
             as="h1" 
             title="Office Laptops in Pakistan" 
-            description="Equip your workspace with reliable laptops built for everyday tasks, multitasking, and seamless connectivity." 
+            description="Explore office laptops for documents, email and meetings. Check each configuration against the applications and peripherals you use."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
         </div>
 
         {products.length > 0 ? (
@@ -140,10 +142,10 @@ export default async function OfficeLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Choosing a Reliable Office Laptop</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                An effective office laptop needs to balance performance, reliability, and ease of use to support daily workplace productivity. Whether you are drafting documents, managing emails, or conducting virtual meetings, a dedicated laptop for office work ensures you can complete tasks without frustrating slowdowns.
+                Consider the applications you use and compare their requirements with the details of each office laptop.
               </p>
               <p className="mt-4">
-                At i.Link Systems, we offer a range of laptops that are perfect for standard office environments, featuring trusted brands like <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, and <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>. These models focus on practical features that improve daily workflow.
+                Explore these brands and check the configuration and availability of the individual model. Explore: <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>.
               </p>
             </div>
           </section>
@@ -154,20 +156,20 @@ export default async function OfficeLaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Multitasking Capability</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Keeping multiple browser tabs, spreadsheets, and email clients open simultaneously requires sufficient memory. We recommend a minimum of 8GB of RAM, though 16GB is ideal for power users who handle larger datasets or intensive web applications.
-                </p>
+                Compare the memory listed for each model with your browser, spreadsheet and application requirements.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Storage & Speed</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  A Solid State Drive (SSD) is essential for any modern office laptop. It significantly reduces boot times and allows applications like Microsoft Office to launch instantly. 256GB is generally sufficient for basic document storage, while 512GB provides extra headroom.
-                </p>
+                Check the storage type and capacity stated on the listing against your file and application needs.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Display & Comfort</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Staring at a screen all day requires a comfortable display. A 14-inch or 15.6-inch Full HD (1080p) screen with an anti-glare coating reduces eye strain. A comfortable keyboard is equally critical for heavy typing sessions.
-                </p>
+                Choose the screen size and keyboard that suit your work, and confirm display details on the individual model.
+              </p>
               </div>
             </div>
           </section>
@@ -176,7 +178,7 @@ export default async function OfficeLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Need Higher Performance?</h2>
             <div className="prose prose-slate max-w-none text-slate mb-6">
               <p>
-                While standard office laptops are excellent for typical administrative tasks, some roles require specialized hardware. If your work involves enterprise-level security protocols, frequent travel, or heavy data processing, you might want to explore our premium <Link href="/laptops/business" className="text-royal hover:underline">business laptops</Link>. For software development or complex engineering, view our <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
+                For other workloads, compare the requirements of your software with the individual product details. Explore: <Link href="/laptops/business" className="text-royal hover:underline">business laptops</Link>, <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
               </p>
             </div>
           </section>

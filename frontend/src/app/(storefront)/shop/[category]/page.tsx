@@ -130,7 +130,7 @@ export default async function CategoryPage({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionJsonLd) }}
       />
       <Container>
-        <SectionHeading as="h1" eyebrow="Shop" title={category.name} description={category.description} />
+        <SectionHeading as="h1" eyebrow="Shop" title={category.name} description={category.description?.trim() || `Explore ${category.name} at i.Link Systems & Solutions.`} />
 
         {products.length > 0 ? (
           <>

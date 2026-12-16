@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/social-metadata";
 import { cache } from "react";
 import { listingPage, listingCanonicalPath, listingMetadata } from "@/lib/listing-seo";
+import { activeListingSummary } from "@/lib/catalogue-summary";
 import Link from "next/link";
 import { PackageSearch } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -100,8 +101,9 @@ export default async function StudentLaptopsPage({
           <SectionHeading 
             as="h1" 
             title="Student Laptops in Pakistan" 
-            description="Find the perfect laptop for university, school, or online learning. Our student laptops are selected for durability, battery life, and affordability." 
+            description="Browse student laptops for school, university and online learning. Compare each listed configuration with your coursework and confirm its condition and warranty."
           />
+          <p className="mt-4 text-sm text-slate">{activeListingSummary(total)}</p>
         </div>
 
         {products.length > 0 ? (
@@ -140,10 +142,10 @@ export default async function StudentLaptopsPage({
             <h2 className="text-2xl font-bold text-navy mb-4">Choosing the Right Student Laptop</h2>
             <div className="prose prose-slate max-w-none text-slate">
               <p>
-                Finding the best laptop for students involves balancing portability, battery life, and enough performance to handle daily university and school workloads. Whether you are typing assignments, researching online, attending virtual classes, or working on complex projects, a reliable student laptop is essential.
+                Compare course software requirements with each listed laptop. Consider your budget, screen size and portability.
               </p>
               <p className="mt-4">
-                At i.Link Systems, our student laptop collection features affordable options from trusted brands like <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, and <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>, providing excellent value for different academic requirements.
+                Explore products by brand and check the individual listing for its configuration and availability. Explore: <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>.
               </p>
             </div>
           </section>
@@ -154,20 +156,20 @@ export default async function StudentLaptopsPage({
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">General Studies</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  For essay writing, browsing, and reading, an Intel Core i3 or i5 (or AMD Ryzen 3/5) processor is sufficient. We recommend a minimum of 8GB RAM and a fast SSD (256GB or more) to ensure quick boot times and responsive document editing.
-                </p>
+                Check the requirements of your browser, study software and other applications against the processor, memory and storage listed.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Portability & Battery</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  Students carrying laptops between classes should look for lightweight models (13 to 14-inch screens) to save backpack space. Solid battery life is crucial if you cannot always plug in during lectures.
-                </p>
+                Consider size and weight for travel. Battery condition and runtime vary by laptop; ask for details before purchase.
+              </p>
               </div>
               <div className="rounded-xl bg-soft-gray p-6">
                 <h3 className="font-bold text-navy mb-2">Heavier Workloads</h3>
                 <p className="text-sm text-slate leading-relaxed">
-                  If your coursework involves engineering software, graphic design, or heavy data analysis, consider upgrading to 16GB RAM and a more powerful CPU. You may also want to browse our <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link> for higher performance specifications.
-                </p>
+                Specialist coursework may have additional requirements. Check the software vendor guidance and the individual configuration. Explore: <Link href="/laptops/programming" className="text-royal hover:underline">programming laptops</Link>.
+              </p>
               </div>
             </div>
           </section>
