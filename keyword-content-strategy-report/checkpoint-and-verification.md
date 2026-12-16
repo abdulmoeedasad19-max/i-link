@@ -83,3 +83,7 @@ This table supersedes earlier status counts. Owner confirmations and their limit
 | 22 | User-first content | PARTIAL | New text is user-focused; outstanding product claims and interactive checks prevent a complete scoped conclusion. |
 
 **Final: 16 PASS, 6 PARTIAL, 0 FAIL, 0 NOT VERIFIED, 0 NOT APPLICABLE.** Seven checkpoints moved from the accepted 9 PASS / 13 PARTIAL baseline: 1, 2, 4, 11, 12, 13 and 17. The category remains provisionally closed, not fully closed. The 69-test suite, TypeScript, targeted ESLint and database-backed production build passed. Three local server-rendered pages returned 200; rental minimum and deposit answers appeared in visible text and FAQ JSON-LD. Browser host and native pipe were unavailable; mobile and interactive verification remain outstanding.
+
+### Production follow-up
+
+The owner-confirmed wording was subsequently observed in server-rendered production text on all three modified pages. Both rental FAQPage JSON-LD objects contained coverage, minimum and deposit answers matching the page text. All three routes returned 200 with non-www canonicals. The exact deployed revision and browser/mobile interactions remain unverified. This release evidence does not resolve the individual product facts or other limitations of the six PARTIAL checkpoints, so the assessment remains **16 PASS and 6 PARTIAL**. See `owner-evidence-integration.md` for verification details.
