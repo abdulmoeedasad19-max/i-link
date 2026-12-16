@@ -250,6 +250,9 @@ export default async function ProductPage({
               Need this in bulk? Request a Quotation
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
+            {product.categorySlug === "laptops" && (
+              <p className="mt-3 text-sm text-slate">Looking for another configuration or an unavailable laptop? i.Link accepts custom orders and can discuss sourcing subject to requirements and availability. <Link href="/business/quotation" className="font-semibold text-royal hover:underline">Request a quotation</Link>.</p>
+            )}
           </div>
         </div>
 

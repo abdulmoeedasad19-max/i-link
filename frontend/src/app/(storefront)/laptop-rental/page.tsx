@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import FadeIn from "@/components/ui/fade-in";
@@ -39,7 +40,7 @@ const useCases = [
   { title: "Corporate Training", icon: GraduationCap, description: "Provide temporary, standardized laptops for your employees during training workshops and certification programs." },
   { title: "Temporary Office Setups", icon: Building2, description: "Quickly deploy IT infrastructure for temporary teams, short-term projects, or seasonal business expansions." },
   { title: "Meetings & Workshops", icon: Briefcase, description: "Rent premium laptops for crucial client meetings, strategy workshops, or executive presentations." },
-  { title: "Educational Programs", icon: Monitor, description: "Cost-effective laptop rentals for schools, universities, and specialized short-term educational courses." },
+  { title: "Educational Programs", icon: Monitor, description: "Discuss laptop rental for exams, university workshops, training and short courses." },
 ];
 
 const benefits = [
@@ -278,15 +279,15 @@ export default async function LaptopRentalPage() {
                 <ul className="space-y-5 text-white/80 text-sm sm:text-base leading-relaxed">
                   <li>
                     <strong className="block text-white mb-1 font-semibold text-base">Premium Brands Available</strong>
-                    Finding reliable laptops on rent is easy with our inventory of HP, Dell, Lenovo, and ASUS systems.
+                    Ask about available laptop brands and models for your rental dates.
                   </li>
                   <li>
                     <strong className="block text-white mb-1 font-semibold text-base">Hardware Configurations</strong>
-                    Whether you need a Core i7 laptop for business or a Ryzen 9 laptop for intensive multitasking, our options scale up to 32GB RAM and 1TB NVMe SSD.
+                    Share your required processor, memory, storage, software and operating system so the team can check suitable available configurations.
                   </li>
                   <li>
                     <strong className="block text-white mb-1 font-semibold text-base">High-Performance Laptops</strong>
-                    For demanding workloads and gaming, we supply systems with dedicated NVIDIA RTX graphics, including the ASUS ROG Zephyrus G14.
+                    If your work requires dedicated graphics or other specialized hardware, include those requirements in your enquiry; availability varies.
                   </li>
                   <li>
                     <strong className="block text-white mb-1 font-semibold text-base">Pickup & Delivery</strong>
@@ -330,6 +331,7 @@ export default async function LaptopRentalPage() {
             <p className="text-slate leading-relaxed text-sm sm:text-base">
               i.Link Systems & Solutions provides laptop rental for events, workshops, corporate training and temporary business setups, primarily in Islamabad. Requests elsewhere in Pakistan depend on customer requirements and arrangements. The minimum rental period is one day, and deposit requirements depend on the arrangement. Contact us with your dates, location, quantity and specifications for a quotation.
             </p>
+            <p className="mt-4 text-slate leading-relaxed text-sm sm:text-base">For an exam, a temporary replacement or an event needing 25, 50 or 100 laptops, tell us the intended use and dates; quantities and configurations are subject to availability. Need projection too? Discuss a combined requirement or explore <Link href="/projector-rental" className="font-semibold text-royal hover:underline">projector rental</Link>.</p>
           </div>
         </Container>
       </section>

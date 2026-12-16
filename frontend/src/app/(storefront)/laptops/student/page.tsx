@@ -145,6 +145,7 @@ export default async function StudentLaptopsPage({
               <p>
                 Compare course software requirements with each listed laptop, including the operating system required by your institution. Consider your budget, screen size and portability.
               </p>
+              <p className="mt-4">For engineering coursework, check the requirements of the specific design, simulation or programming software, including graphics and operating system needs. Ask about the condition and warranty of an individual used or refurbished laptop before buying.</p>
               <p className="mt-4">
                 Explore products by brand and check the individual listing for its configuration and availability. Explore: <Link href="/brands/hp" className="text-royal hover:underline">HP</Link>, <Link href="/brands/dell" className="text-royal hover:underline">Dell</Link>, <Link href="/brands/lenovo" className="text-royal hover:underline">Lenovo</Link>.
               </p>

@@ -58,9 +58,7 @@ export default async function BusinessPage() {
               Corporate & Government IT Solutions
             </h1>
             <p className="mt-5 text-balance leading-relaxed text-white/75 sm:text-lg">
-              Custom IT solutions and procurement support for organizations that demand
-              reliability, compliance and scale — with genuine products sourced from official
-              distributors. Warranty coverage varies by product.
+              Discuss laptop and equipment purchases, custom sourcing and rental requirements for your organization. Availability and quotations depend on the items and quantities requested.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <Button href="/business/quotation" variant="light" size="lg">
@@ -169,7 +167,7 @@ export default async function BusinessPage() {
             headingId="why-business-heading"
             eyebrow="Why Choose Us"
             title="Why Businesses Work With i.Link"
-            description="Two decades of trust, built on genuine products and service that stands behind every sale."
+            description="Discuss your equipment requirements and a tailored quotation with i.Link."
             className="[&_h2]:text-white [&_p]:text-white/65"
           />
 
@@ -198,9 +196,9 @@ export default async function BusinessPage() {
                 Planning a large-scale IT procurement or deployment?
               </h2>
               <p className="max-w-lg text-balance text-white/70">
-                Our enterprise team will design a custom quotation tailored to your
-                organization&apos;s budget, timeline and technical requirements.
+                Businesses, government organizations, schools, universities and NGOs can request a quotation for laptop or equipment purchases, sourcing, or rentals. For example, you can enquire about 25, 50 or 100 devices; availability is confirmed for each request.
               </p>
+              <p className="max-w-lg text-white/70">Include quantity, specifications, intended use, delivery location, whether you want to buy or rent, rental dates and any additional equipment. If an item is not currently available, i.Link can discuss sourcing it subject to requirements and availability.</p>
               <Button href="/business/quotation" variant="light" size="lg">
                 Request a Quotation
                 <ArrowRight className="h-4.5 w-4.5" aria-hidden="true" />

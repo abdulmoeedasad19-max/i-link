@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import FadeIn from "@/components/ui/fade-in";
@@ -334,6 +335,7 @@ export default function ProjectorRentalPage() {
               <p className="mt-6 text-lg text-slate leading-relaxed">
                 Customers can contact i.Link directly with their specific presentation requirements. We will review your needs and provide suitable projector options along with a customized quotation.
               </p>
+              <p className="mt-4 text-slate leading-relaxed">For a meeting, exam, training session or conference, share the venue, dates, number of projectors and source connections. Need computers as well? Discuss a combined request or see <Link href="/laptop-rental" className="font-semibold text-royal hover:underline">laptop rental</Link>. Equipment and quantities are subject to availability.</p>
               <div className="mt-8">
                 <Button href="/business/quotation" variant="primary" size="lg">
                   Submit a Quotation Request

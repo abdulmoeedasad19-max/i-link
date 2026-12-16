@@ -47,10 +47,12 @@ export default async function Home() {
           <h2 id="services-overview" className="text-3xl font-bold text-navy">Laptops and rental services from i.Link</h2>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate">i.Link Systems &amp; Solutions sells new, used and refurbished laptops and other IT equipment. The business has two shops in Islamabad and delivers laptops across Pakistan; delivery charges depend on the order and delivery requirements.</p>
           <p className="mt-4 max-w-3xl leading-relaxed text-slate">Laptop and projector rentals primarily serve Islamabad. Requests elsewhere in Pakistan depend on the customer&apos;s requirements and arrangements; rentals start at one day and deposit requirements depend on the arrangement.</p>
+          <p className="mt-4 max-w-3xl leading-relaxed text-slate">Looking for a particular laptop or equipment for an organization? i.Link accepts custom orders and can discuss sourcing items not currently available, subject to your requirements and availability. Share the model or specifications and quantity for a quotation.</p>
           <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-royal">
             <Link href="/laptops">Browse laptops</Link>
             <Link href="/laptop-rental">Laptop rental</Link>
             <Link href="/projector-rental">Projector rental</Link>
+            <Link href="/business">Bulk and custom orders</Link>
             <Link href="/contact">Shop locations and contact</Link>
           </div>
         </Container>

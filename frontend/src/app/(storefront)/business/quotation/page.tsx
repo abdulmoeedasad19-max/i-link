@@ -26,7 +26,7 @@ export default async function QuotationPage({ searchParams }: QuotationPageProps
         <SectionHeading
           eyebrow="Business Solutions"
           title="Request a Quotation"
-          description="Tell us what you need and our business team will follow up with a custom quotation — for a single bulk order or an ongoing procurement relationship."
+          description="Tell us what you need for an individual or organizational purchase, custom order or rental. Share the quantity, specifications, intended use, delivery location, purchase or rental requirement, rental dates and any additional equipment. Sourcing and availability depend on the request."
           align="left"
           className="mx-0 text-left"
         />

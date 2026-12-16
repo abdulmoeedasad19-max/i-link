@@ -253,6 +253,7 @@ export default async function LaptopsPage({
               </p>
               <p className="mt-4">For a temporary requirement, explore <Link href="/laptop-rental" className="text-royal hover:underline">laptop rental</Link> and request a quotation for your dates and specifications.</p>
               <p className="mt-4">i.Link tests every laptop before sale and delivers laptops across Pakistan. Delivery charges depend on the order and delivery requirements; confirm the details before ordering.</p>
+              <p className="mt-4">Need a specific model or several laptops? i.Link accepts custom orders and can discuss sourcing unavailable items, subject to requirements and availability. <Link href="/business/quotation" className="text-royal hover:underline">Request a quotation</Link> with the model, specifications, quantity and delivery location.</p>
               <p className="mt-4">If you need Windows 11, check the individual laptop against <a href="https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements" className="text-royal hover:underline">Microsoft&apos;s Windows 11 requirements</a>, including processor, firmware and TPM. Your applications may have additional requirements.</p>
             </div>
           </section>
