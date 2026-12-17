@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import DOMPurify from "isomorphic-dompurify";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import Container from "@/components/ui/container";
@@ -15,7 +14,8 @@ import { requirePublicProduct } from "@/lib/product-route";
 import { getProductRatingSummary } from "@/lib/reviews";
 import { siteConfig } from "@/lib/site-config";
 import { productMetadataCopy } from "@/lib/metadata-copy";
-import { isOwnerReviewProduct, productMetadataDescription } from "@/lib/product-description-text";
+import { isOwnerReviewProduct, productMetadataDescription, productDescriptionContent } from "@/lib/product-description-text";
+import { productConditionFromTags } from "@/lib/product-condition";
 
 export async function generateStaticParams() {
   const products = await getAllProducts();
@@ -64,6 +64,8 @@ export default async function ProductPage({
   const product = await requirePublicProduct(slug);
 
   const inStock = product.stock > 0;
+  const description = productDescriptionContent(product.description || "");
+  const itemCondition = productConditionFromTags(product.tags);
   const preserveOwnerReview = isOwnerReviewProduct(product.slug);
   const ratingSummary = await getProductRatingSummary(product.slug);
 
@@ -95,7 +97,7 @@ export default async function ProductPage({
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.description,
+    ...(description.text ? { description: description.text } : {}),
     image: absoluteImages,
     url: canonicalUrl,
     category: product.category,
@@ -108,11 +110,7 @@ export default async function ProductPage({
       priceCurrency: "PKR",
       price: String(product.price),
       availability: inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      ...(product.tags.some(t => t.toLowerCase().includes("used") || t.toLowerCase().includes("refurbished"))
-        ? { itemCondition: "https://schema.org/UsedCondition" }
-        : product.tags.some(t => t.toLowerCase().includes("new"))
-        ? { itemCondition: "https://schema.org/NewCondition" }
-        : {}),
+      ...(itemCondition ? { itemCondition } : {}),
     },
     // Sourced from src/lib/reviews.ts, which scopes every read to
     // status: "APPROVED" — never PENDING or REJECTED — and this is the
@@ -261,7 +259,7 @@ export default async function ProductPage({
           description={
           <div 
             className="max-w-3xl leading-relaxed text-slate [&>h3]:text-lg [&>h3]:font-semibold [&>h3]:text-navy [&>h3]:mt-6 [&>h3]:mb-2 [&>p]:mb-4 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-4 [&>li]:mb-1"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(product.description || "") }}
+            dangerouslySetInnerHTML={{ __html: description.html }}
           />
         }
           reviews={<ProductReviews productSlug={product.slug} />}

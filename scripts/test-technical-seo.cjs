@@ -212,9 +212,10 @@ test('production and staging indexing, sitemap and robots behavior', async () =>
       assert.equal(rootMetadata.robots.googleBot['max-snippet'], -1);
     }
     const robots = f.load('src/app/robots.ts').default();
-    assert.equal(robots.rules.allow, '/');
-    assert(!robots.rules.disallow.includes('/cart'));
-    assert(robots.rules.disallow.includes('/wishlist'));
+    const wildcard = robots.rules.find(rule => rule.userAgent === '*');
+    assert.equal(wildcard.allow, '/');
+    assert(!wildcard.disallow.includes('/cart'));
+    assert(wildcard.disallow.includes('/wishlist'));
     assert.equal(f.load('src/app/(storefront)/cart/layout.tsx').metadata.robots.index, false);
     assert.equal(f.load('src/app/(storefront)/track-order/page.tsx').metadata.robots.index, false);
     assert.equal(robots.sitemap, staging ? undefined : `${base}/sitemap.xml`);

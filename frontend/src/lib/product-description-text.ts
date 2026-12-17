@@ -1,7 +1,7 @@
 import DOMPurify from "isomorphic-dompurify";
 
 // Parse as sanitized DOM, then separate block elements without breaking inline text.
-export function productDescriptionText(input: string): string {
+export function productDescriptionContent(input: string): { html: string; text: string } {
   const root = DOMPurify.sanitize(input, { RETURN_DOM: true });
   const blocks = new Set(["P", "DIV", "LI", "UL", "OL", "BR", "HR", "H1", "H2", "H3", "H4", "H5", "H6", "TABLE", "TR", "TD", "TH", "SECTION", "ARTICLE", "BLOCKQUOTE"]);
   function collect(node: Node): string {
@@ -11,7 +11,11 @@ export function productDescriptionText(input: string): string {
     const text = Array.from(node.childNodes, collect).join("");
     return blocks.has(name) ? ` ${text} ` : text;
   }
-  return collect(root).replace(/\s+/g, " ").trim();
+  return { html: (root as HTMLElement).innerHTML, text: collect(root).replace(/\s+/g, " ").trim() };
+}
+
+export function productDescriptionText(input: string): string {
+  return productDescriptionContent(input).text;
 }
 
 // Preserve the six owner-review listings exactly until their identities and

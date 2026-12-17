@@ -1,0 +1,25 @@
+# i.Link Systems & Solutions
+
+> i.Link Systems & Solutions is an Islamabad-based technology retailer offering laptops, IT equipment, business procurement and rental services.
+
+i.Link delivers laptops across Pakistan; delivery charges depend on the order and arrangements. Laptop and projector rentals primarily serve Islamabad, with other locations by arrangement. Rentals start at one day; deposit requirements depend on the arrangement. Product conditions vary by listing. New products have the applicable company warranty, while used and refurbished laptops have a seven-day checking warranty; confirm the terms for the individual product.
+
+## Main pages
+
+- [Home](https://ilink.com.pk/): Products, services and business information.
+- [Laptops](https://ilink.com.pk/laptops): Browse laptop listings and compare configurations.
+- [Laptop rental](https://ilink.com.pk/laptop-rental): Laptop rental information and quotation options.
+- [Projector rental](https://ilink.com.pk/projector-rental): Projector rental information and quotation options.
+- [Business solutions](https://ilink.com.pk/business): Corporate procurement, bulk purchases and enquiries.
+
+## Laptop collections
+
+- [Student laptops](https://ilink.com.pk/laptops/student)
+- [Business laptops](https://ilink.com.pk/laptops/business)
+- [Office laptops](https://ilink.com.pk/laptops/office)
+- [Programming laptops](https://ilink.com.pk/laptops/programming)
+- [Gaming laptops](https://ilink.com.pk/laptops/gaming)
+- [Laptops under PKR 50,000](https://ilink.com.pk/laptops/under-50000)
+- [Laptops under PKR 75,000](https://ilink.com.pk/laptops/under-75000)
+- [Laptops under PKR 100,000](https://ilink.com.pk/laptops/under-100000)
+- [Laptops under PKR 150,000](https://ilink.com.pk/laptops/under-150000)

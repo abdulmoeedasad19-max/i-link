@@ -12,6 +12,7 @@ import Pagination from "@/components/ui/pagination";
 import { getProductsByCategory } from "@/lib/products-repository";
 import { siteConfig } from "@/lib/site-config";
 import { safeJsonLd } from "@/lib/utils";
+import { productConditionFromTags } from "@/lib/product-condition";
 
 const PAGE_SIZE = 24;
 
@@ -69,11 +70,7 @@ export default async function LaptopsPage({
               priceCurrency: "PKR",
               price: String(product.price),
               availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-              ...(product.tags.some(t => t.toLowerCase().includes("used") || t.toLowerCase().includes("refurbished"))
-                ? { itemCondition: "https://schema.org/UsedCondition" }
-                : product.tags.some(t => t.toLowerCase().includes("new"))
-                ? { itemCondition: "https://schema.org/NewCondition" }
-                : {}),
+              itemCondition: productConditionFromTags(product.tags),
             }
           }
         }))
